@@ -13,7 +13,7 @@
     * [[TabbedPanelTag|Tabbed Panel]]
       * [[TabTag|Tab]]
     * [[DatePickerTag|Datepicker]]
-    * [DialogTag|Dialog]]
+    * [[DialogTag|Dialog]]
     * [[AccordionTag|Accordion]]
     * [[AutocompleterTag|Autocompleter]]
     * [[ProgressbarTag|Progressbar]]
