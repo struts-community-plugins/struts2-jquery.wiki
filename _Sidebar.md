@@ -1,6 +1,6 @@
 #summary Sidebar
 
-  * General
+  * [[Home]]
     * [[News]]
     * [[Changelog]]
     * [[FAQ]]
