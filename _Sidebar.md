@@ -1,5 +1,3 @@
-#summary Sidebar
-
   * [[Home]]
     * [[News]]
     * [[Changelog]]
