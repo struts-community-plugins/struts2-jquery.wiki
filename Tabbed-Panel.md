@@ -6,7 +6,7 @@ The TabbedPanel widget is primarily an AJAX component, where each tab can either
 
 For each tab you must specify an [[TabTag|Tab]].
 
-For Custom themes for the TabbedPanel take look at the [[HeadTag|Head Tag]].
+For custom themes for the TabbedPanel take look at the [[HeadTag]] documentation.
 
 ## Samples
 
