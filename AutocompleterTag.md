@@ -1,4 +1,4 @@
-## Introduction =
+## Introduction
 
 This tag generates an Autocompleter that can load content via JSON or handle a List.
 
