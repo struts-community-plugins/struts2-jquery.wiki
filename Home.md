@@ -58,7 +58,7 @@ Built in themes from jQuery
   * vader
   * Your custom theme create with [jQuery ThemeRoller](http://jqueryui.com/themeroller/)
 
-More about themes see the [[HeadTag|Head Tag]].
+More about themes see the [[Head Tag|HeadTag]].
 
 Use of Build in themes:
 ```jsp
