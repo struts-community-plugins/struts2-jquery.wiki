@@ -4,7 +4,7 @@ The TabbedPanel widget is primarily an AJAX component, where each tab can either
 
 ![Struts2 jQuery Tabs](http://www.jgeppert.com/struts2-jquery/struts2-jquery-tabs-closable.png)
 
-For each tab you must specify an [[TabTag|Tab]].
+For each tab you must specify an [[Tab Tag|TabTag]].
 
 For custom themes for the TabbedPanel take look at the [[HeadTag]] documentation.
 
