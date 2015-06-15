@@ -2,10 +2,10 @@
     * [[News]]
     * [[Changelog]]
     * [[FAQ]]
-    * [[HeadTag|Head & Themeing]]
+    * [[Head & Themeing|HeadTag]]
   * Ajax
-    * [[AnchorTag|Anchor/Link]]
-    * [[DivTag|Div]]
+    * [[Anchor/Link|AnchorTag]]
+    * [[Div|DivTag]]
     * [[SubmitTag|Form Submit]]
   * UI widgets
     * [[TabbedPanelTag|Tabbed Panel]]
