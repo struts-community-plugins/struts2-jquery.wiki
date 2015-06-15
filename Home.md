@@ -89,38 +89,37 @@ Use of your costume theme:
 
 ### UI widgets
 
-* [[TabbedPanelTag|Tabbed Panel]]
-  * [[TabTag|Tab]]
-* [[DatePickerTag|Datepicker]]
-* [[DialogTag|Dialog]]
-* [[AccordionTag|Accordion]]
-* [[AutocompleterTag|Autocompleter]]
-* [[ProgressbarTag|Progressbar]]
-* [[SliderTag|Slider]]
-* [[SpinnerTag|Spinner]]
-* [[MenuTag|Menu]]
-  * [[MenuItemTag|MenuItem]]
-* [[ChartTag|Chart]]
-  * [[ChartDataTag|Chart Data]]
-* [[GridTag|Grid]]
-  * [[GridColumnTag|Grid Column]]
-  * [[SearchGrid|Search a Grid]]
-  * [[EditGrid|Edit a Grid]]
-  * [[FormatGrid|Format a Grid]]
-  * [[NavigatorButtons|Extra Navigator Buttons]]
-* [[TreeTag|Tree]]
-  * [[TreeItemTag|TreeItem]]
+* [[Tabbed Panel|TabbedPanelTag]]
+  * [[Tab|TabTag]]
+* [[Datepicker|DatePickerTag]]
+* [[Dialog|DialogTag]]
+* [[Accordion|AccordionTag]]
+* [[Autocompleter|AutocompleterTag]]
+* [[Progressbar|ProgressbarTag]]
+* [[Slider|SliderTag]]
+* [[Spinner|SpinnerTag]]
+* [[Menu|MenuTag]]
+* [[MenuItem|MenuItemTag]]
+* [[Chart|ChartTag]]
+  * [[ChartData|Chart DataTag]]
+* [[Grid|GridTag]]
+  * [[Grid Column|GridColumnTag]]
+  * [[Search a Grid|SearchGrid]]
+  * [[Edit a Grid|EditGrid]]
+  * [[Format a Grid|FormatGrid]]
+  * [[Extra Navigator Buttons|NavigatorButtons]]
+* [[Tree|TreeTag]]
+  * [[Tree Item|TreeItemTag]]
 * [[Button|Button]]
 * [[Buttonset|Buttonset]]
-* [[RichtextEditor|Richtext Editor]]
-  * [[CkeditorEditor|Ckeditor]]
-  * [[TinymceEditor|Tinymce]]
-
-### UI interactions
-* [[Resizable|Resizable]] for Divs
-* [[DragAndDrop|Drag and Drop]] for Divs
-* [[Selectable|Selectable]] for Divs
-* [[Sortable|Sortable]] for Divs
+* [[Richtext Editor|RichtextEditor]]
+  * [[Ckeditor Editor|Ckeditor]]
+  * [[Tinymce Editor|Tinymce]]
+* UI interactions
+  * [[Resizable|Resizable]] for Divs
+  * [[Drag and Drop|DragAndDrop]] for Divs
+  * [[Selectable|Selectable]] for Divs
+  * [[Sortable|Sortable]] for Divs
 
 
 ## Installation
