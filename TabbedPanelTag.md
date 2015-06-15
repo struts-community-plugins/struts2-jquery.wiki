@@ -73,14 +73,48 @@ For custom themes for the TabbedPanel take look at the [[HeadTag]] documentation
 
 ## Topics
 
-|| *Topic* || *Event* || *Parameter* ||
-|| onBeforeTopics || show || event.originalEvent.event, event.originalEvent.ui ||
-|| onChangeTopics || select || event.originalEvent.event, event.originalEvent.ui ||
-|| onCompleteTopics || load || event.originalEvent.event, event.originalEvent.ui ||
-|| onEnableTopics || enable || event.originalEvent.event, event.originalEvent.ui ||
-|| onDisableTopics || disable || event.originalEvent.event, event.originalEvent.ui ||
-|| onAddTopics || add || event.originalEvent.event, event.originalEvent.ui ||
-|| onRemoveTopics || remove || event.originalEvent.event, event.originalEvent.ui ||
+<table>
+	<tr>
+		<th>Topic</th>
+		<th>Event</th>
+		<th>Parameter</th>
+	</tr>
+	<tr>
+		<td>onBeforeTopics</td>
+		<td>show</td>
+		<td>event.originalEvent.event, event.originalEvent.ui </td>
+	</tr>
+	<tr>
+		<td>onChangeTopics</td>
+		<td>select</td>
+		<td>event.originalEvent.date</td>
+	</tr>
+	<tr>
+		<td>onCompleteTopics</td>
+		<td>load</td>
+		<td>event.originalEvent.event, event.originalEvent.ui </td>
+	</tr>
+	<tr>
+		<td>onEnableTopics</td>
+		<td>enable</td>
+		<td>event.originalEvent.event, event.originalEvent.ui </td>
+	</tr>
+	<tr>
+		<td>onDisableTopics</td>
+		<td>disable</td>
+		<td>eevent.originalEvent.event, event.originalEvent.ui </td>
+	</tr>
+	<tr>
+		<td>onAddTopics</td>
+		<td>add</td>
+		<td>event.originalEvent.event, event.originalEvent.ui </td>
+	</tr>
+	<tr>
+		<td>onRemoveTopics</td>
+		<td>remove</td>
+		<td>event.originalEvent.event, event.originalEvent.ui </td>
+	</tr>
+</table>
 
 ## Attributes
 
