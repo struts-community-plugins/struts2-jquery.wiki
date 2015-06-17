@@ -16,13 +16,13 @@ For custom themes for the menu take look at the [[Head Tag|HeadTag]].
 	  </head>
 	  <body>
 	    <sj:menu id="menuWithItems" cssStyle="width:50%">
-		<sj:menuItem title="Struts2" href="http://struts.apache.org/2.x/index.html"/>
+		<sj:menuItem title="Struts2" href="http://struts.apache.org"/>
 		<sj:menuItem title="Struts2 jQuery News" menuIcon="ui-icon-extlink" href="http://www.jgeppert.com/category/java/struts2-jquery/"/>
 		<sj:menuItem title="Struts2 Plugins">
 		    <sj:menu id="subMenuPlugins" cssStyle="width:50%">
 		        <sj:menuItem title="Struts2 Plugins" href="https://cwiki.apache.org/S2PLUGINS/home.html"/>
-		        <sj:menuItem title="Struts2 jQuery Plugin" href="http://code.google.com/p/struts2-jquery/"/>
-		        <sj:menuItem title="Struts2 Bootstrap Plugin" href="http://code.google.com/p/struts2-jquery/"/>
+		        <sj:menuItem title="Struts2 jQuery Plugin" href="https://github.com/struts-community-plugins/struts2-jquery/"/>
+		        <sj:menuItem title="Struts2 Bootstrap Plugin" href="https://github.com/struts-community-plugins/struts2-bootstrap/"/>
 		    </sj:menu>
 		</sj:menuItem>
 
