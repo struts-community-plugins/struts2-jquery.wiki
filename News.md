@@ -1,0 +1,5 @@
+* [Struts2 Bootstrap and jQuery plugin are now migrated to github](http://www.jgeppert.com/2014/06/struts2-bootstrap-and-jquery-plugin-are-now-migrated-to-github/)
+* [Struts2 jQuery Plugin 3.6.0 and Struts2 Bootstrap Plugin 1.6.1 available](http://www.jgeppert.com/2013/06/struts2-jquery-plugin-3-6-0-and-struts2-bootstrap-plugin-1-6-1-available/)
+* [jQuery UI Menu support with now released Struts2 jQuery Plugin 3.5.0](http://www.jgeppert.com/2012/12/jquery-ui-menu-support-with-now-released-struts2-jquery-plugin-3-5-0/)
+* [Struts2 jQuery Plugin 3.4.0 with improved Chart Tag released](http://www.jgeppert.com/2012/10/struts2-jquery-plugin-3-4-0-with-improved-chart-tag-released/)
+* [Struts2 jQuery Plugin new version 3.3.2 provides now support for Trees with Checkboxes](http://www.jgeppert.com/2012/07/struts2-jquery-plugin-new-version-3-3-2-provides-now-support-for-trees-with-checkboxes/)
