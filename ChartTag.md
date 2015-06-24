@@ -385,11 +385,6 @@ A chart that loads data with JSON AJAX request. The data is reloadable and the d
 	<tr>
 		<td>onHoverTopics</td>
 		<td>hover</td>
-		<td>event.originalEvent.event, event.originalEvent.ui</td>
-	</tr>
-	<tr>
-		<td>onCompleteTopics</td>
-		<td>stop</td>
 		<td>event.originalEvent.event, event.originalEvent.plot, event.originalEvent.pos, event.originalEvent.item</td>
 	</tr>
 </table>
