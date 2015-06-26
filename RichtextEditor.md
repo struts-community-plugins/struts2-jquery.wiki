@@ -1,6 +1,6 @@
 ## Introduction
 
-Struts2 jQuery Plugin supports [[CKEditor|CkeditorEditor]] and [[Tinymce|TinymceEditor]] as richtext editor. 
+Struts2 jQuery Plugin supports [[CKEditor|Ckeditor]] and [[Tinymce|Tinymce]] as richtext editor. 
 
 To use this features you need to copy the struts2-jquery-richtext-plugin.jar into your WEB-INF/lib path or add it to your maven dependencies.
 
