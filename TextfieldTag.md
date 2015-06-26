@@ -34,7 +34,7 @@ Supported effects are:
 * size - Resize an element to a specified width and height.  
 * transfer - Transfers the outline of an element to another. 
   
-For more deatils about the **effectOptions** please visit the [[jQuery UI Effects API|http://docs.jquery.com/UI/Effects]].  
+For more details about the **effectOptions** please visit the [[jQuery UI Effects API|http://docs.jquery.com/UI/Effects]].  
 
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
