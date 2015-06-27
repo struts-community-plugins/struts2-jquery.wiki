@@ -2,6 +2,7 @@
     * [[News]]
     * [[Changelog]]
     * [[FAQ]]
+    * [[Upgrade Guide|UpgradeGuide]]
     * [[Head & Themeing|HeadTag]]
   * Ajax
     * [[Anchor/Link|AnchorTag]]
@@ -46,5 +47,3 @@
   * Tasks
     * [[Form Validation|Validation]]
     * [[Work with JSON Results|JsonResult]]
-  * [[Developer Guide|DeveloperGuide]]
-  * [[Upgrade Guide|UpgradeGuide]]
