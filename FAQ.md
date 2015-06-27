@@ -44,6 +44,293 @@ The same code with Struts2 jQuery Plugin:
   * use best practice and widely proven code
   * support for AJAX form validation
 
+## Which jQuery versions are used in this plugin?
+
+<table>
+    <tbody>
+    <tr>
+        <th>Plugin Version</th>
+        <th><a href="http://jquery.com/">jQuery</a></th>
+        <th><a href="http://jqueryui.com/">jQuery UI</a></th>
+        <th><a href="http://jquery.malsup.com/form/">Form Plugin</a></th>
+        <th><a href="http://benalman.com/projects/jquery-bbq-plugin/">BBQ</a> (History)</th>
+        <th><a href="http://www.trirand.com/blog/">jqGrid</a></th>
+    </tr>
+    <tr>
+        <td><strong>3.7.1</strong></td>
+        <td> 1.11.0</td>
+        <td> 1.10.4</td>
+        <td> 3.50</td>
+        <td> 1.2.1</td>
+        <td> 4.6.0</td>
+    </tr>
+    <tr>
+        <td><strong>3.7.0</strong></td>
+        <td> 1.10.2</td>
+        <td> 1.10.3</td>
+        <td> 3.48</td>
+        <td> 1.2.1</td>
+        <td> 4.5.4</td>
+    </tr>
+    <tr>
+        <td><strong>3.6.1</strong></td>
+        <td> 1.10.2</td>
+        <td> 1.10.3</td>
+        <td> 3.38</td>
+        <td> 1.2.1</td>
+        <td> 4.5.2</td>
+    </tr>
+    <tr>
+        <td><strong>3.6.0</strong></td>
+        <td> 1.10.0</td>
+        <td> 1.10.3</td>
+        <td> 3.35</td>
+        <td> 1.2.1</td>
+        <td> 4.5.2</td>
+    </tr>
+    <tr>
+        <td><strong>3.5.1</strong></td>
+        <td> 1.8.3</td>
+        <td> 1.9.2</td>
+        <td> 3.25</td>
+        <td> 1.2.1</td>
+        <td> 4.4.2</td>
+    </tr>
+    <tr>
+        <td><strong>3.5.0</strong></td>
+        <td> 1.8.3</td>
+        <td> 1.9.2</td>
+        <td> 3.23</td>
+        <td> 1.2.1</td>
+        <td> 4.4.1</td>
+    </tr>
+    <tr>
+        <td><strong>3.4.0</strong></td>
+        <td> 1.8.2</td>
+        <td> 1.8.24</td>
+        <td> 3.18</td>
+        <td> 1.2.1</td>
+        <td> 4.4.1</td>
+    </tr>
+    <tr>
+        <td><strong>3.3.3</strong></td>
+        <td> 1.7.2</td>
+        <td> 1.8.21</td>
+        <td> 3.09</td>
+        <td> 1.2.1</td>
+        <td> 4.4.0</td>
+    </tr>
+    <tr>
+        <td><strong>3.3.2</strong></td>
+        <td> 1.7.2</td>
+        <td> 1.8.21</td>
+        <td> 3.09</td>
+        <td> 1.2.1</td>
+        <td> 4.4.0</td>
+    </tr>
+    <tr>
+        <td><strong>3.3.1</strong></td>
+        <td> 1.7.2</td>
+        <td> 1.8.20</td>
+        <td> 3.09</td>
+        <td> 1.2.1</td>
+        <td> 4.3.2</td>
+    </tr>
+    <tr>
+        <td><strong>3.3.0</strong></td>
+        <td> 1.7.1</td>
+        <td> 1.8.18</td>
+        <td> 2.95</td>
+        <td> 1.2.1</td>
+        <td> 4.3.1</td>
+    </tr>
+    <tr>
+        <td><strong>3.2.1</strong></td>
+        <td> 1.6.4</td>
+        <td> 1.8.16</td>
+        <td> 2.86</td>
+        <td> 1.2.1</td>
+        <td> 4.2.0</td>
+    </tr>
+    <tr>
+        <td><strong>3.2.0</strong></td>
+        <td> 1.6.4</td>
+        <td> 1.8.16</td>
+        <td> 2.86</td>
+        <td> 1.2.1</td>
+        <td> 4.2.0</td>
+    </tr>
+    <tr>
+        <td><strong>3.1.1</strong></td>
+        <td> 1.5.2</td>
+        <td> 1.8.14</td>
+        <td> 2.82</td>
+        <td> 1.2.1</td>
+        <td> 4.1.2</td>
+    </tr>
+    <tr>
+        <td><strong>3.1.0</strong></td>
+        <td> 1.5.2</td>
+        <td> 1.8.14</td>
+        <td> 2.82</td>
+        <td> 1.2.1</td>
+        <td> 4.1.1</td>
+    </tr>
+    <tr>
+        <td><strong>3.0.2</strong></td>
+        <td> 1.5.2</td>
+        <td> 1.8.13</td>
+        <td> 2.77</td>
+        <td> 1.2.1</td>
+        <td> 4.0.0</td>
+    </tr>
+    <tr>
+        <td><strong>3.0.0</strong></td>
+        <td> 1.5.2</td>
+        <td> 1.8.12</td>
+        <td> 2.69</td>
+        <td> 1.2.1</td>
+        <td> 4.0.0</td>
+    </tr>
+    <tr>
+        <td><strong>2.5.3</strong></td>
+        <td> 1.4.4</td>
+        <td> 1.8.9</td>
+        <td> 2.63</td>
+        <td> 1.2.1</td>
+        <td> 3.8.2</td>
+    </tr>
+    <tr>
+        <td><strong>2.5.2</strong></td>
+        <td> 1.4.4</td>
+        <td> 1.8.9</td>
+        <td> 2.63</td>
+        <td> 1.2.1</td>
+        <td> 3.8.2</td>
+    </tr>
+    <tr>
+        <td><strong>2.5.1</strong></td>
+        <td> 1.4.4</td>
+        <td> 1.8.8</td>
+        <td> 2.52</td>
+        <td> 1.2.1</td>
+        <td> 3.8.2</td>
+    </tr>
+    <tr>
+        <td><strong>2.5.0</strong></td>
+        <td> 1.4.3</td>
+        <td> 1.8.6</td>
+        <td> 2.49</td>
+        <td> 1.2.1</td>
+        <td> 3.8.1</td>
+    </tr>
+    <tr>
+        <td><strong>2.4.1</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.5</td>
+        <td> 2.45</td>
+        <td> 1.2.1</td>
+        <td> 3.7.2</td>
+    </tr>
+    <tr>
+        <td><strong>2.4.0</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.4</td>
+        <td> 2.45</td>
+        <td> 1.2.1</td>
+        <td> 3.7.2</td>
+    </tr>
+    <tr>
+        <td><strong>2.3.0</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.2</td>
+        <td> 2.43</td>
+        <td> 1.2.1</td>
+        <td> 3.7.2</td>
+    </tr>
+    <tr>
+        <td><strong>2.2.0</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.2</td>
+        <td> 2.43</td>
+        <td> 1.2.1</td>
+        <td> 3.6.5</td>
+    </tr>
+    <tr>
+        <td><strong>2.1.1</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.1</td>
+        <td> 2.43</td>
+        <td> 1.2.1</td>
+        <td> 3.6.5</td>
+    </tr>
+    <tr>
+        <td><strong>2.1.0</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.1</td>
+        <td> 2.43</td>
+        <td> 1.2.1</td>
+        <td> 3.6.4</td>
+    </tr>
+    <tr>
+        <td><strong>2.0.0</strong></td>
+        <td> 1.4.2</td>
+        <td> 1.8.0</td>
+        <td> 2.43</td>
+        <td> 1.2.1</td>
+        <td> 3.6.4</td>
+    </tr>
+    <tr>
+        <td><strong>1.8.3</strong></td>
+        <td> 1.3.2</td>
+        <td> 1.7.2</td>
+        <td> 2.36</td>
+        <td> 1.1</td>
+        <td> 3.6.2</td>
+    </tr>
+    <tr>
+        <td><strong>1.8.2</strong></td>
+        <td> 1.3.2</td>
+        <td> 1.7.2</td>
+        <td> 2.36</td>
+        <td> 1.1</td>
+        <td> 3.6.2</td>
+    </tr>
+    <tr>
+        <td><strong>1.8.1</strong></td>
+        <td> 1.3.2</td>
+        <td> 1.7.2</td>
+        <td> 2.36</td>
+        <td> 1.0.3</td>
+        <td> 3.6.2</td>
+    </tr>
+    <tr>
+        <td><strong>1.8.0</strong></td>
+        <td> 1.3.2</td>
+        <td> 1.7.2</td>
+        <td> 2.36</td>
+        <td> 1.0.2</td>
+        <td> 3.6.1</td>
+    </tr>
+    <tr>
+        <td><strong>1.7.0</strong></td>
+        <td> 1.3.2</td>
+        <td> 1.7.2</td>
+        <td> 2.36</td>
+        <td> 1.0.2</td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><strong>1.6.0</strong></td>
+        <td> 1.3.2</td>
+        <td> 1.7.2</td>
+        <td> 2.33</td>
+        <td> 1.0.2</td>
+        <td></td>
+    </tr>
+    </tbody>
+</table>
+
 ## Installation
 
 ### How can I use the Plugin?
