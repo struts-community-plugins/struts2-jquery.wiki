@@ -13,7 +13,7 @@
 Let us take a look on a normal real world example. An AJAX call to an action with indicator and effect afterwards.
 
 The code without Struts2 jQuery Plugin:
-
+```html
 	<div id="result">Result Div</div>
 	<s:url var="ajax" value="/ajax1.action"/>
 	<a id="ajaxlink" href="javascript:void(0)">Run AJAX Action</a>
@@ -28,15 +28,16 @@ The code without Struts2 jQuery Plugin:
 	 });
 	});
 	</script>
-
+```
 The same code with Struts2 jQuery Plugin:
-
+```html
 	<div id="result">Result Div</div>
 	<s:url var="ajax" value="/ajax1.action"/>
 	<sj:a id="ajaxlink" href="%{ajax}" indicator="indicator" targets="result" effect="highlight">
 	  Run AJAX Action
 	</sj:a>
 	<img id="indicator" src="images/indicator.gif" alt="Loading..." style="display:none"/>
+```
 
   * save a lot off boilerplate code
   * make your JSP better readable
@@ -343,7 +344,7 @@ The same code with Struts2 jQuery Plugin:
 ### How can I use the Plugin from Maven?
 
 Since version 1.8.3 the plugin is found in the central Maven repository. Just add to your dependencies section:
-
+```xml
 	<dependencies>
 		...
 		<dependency>
@@ -373,9 +374,10 @@ Since version 1.8.3 the plugin is found in the central Maven repository. Just ad
 		</dependency>
 		...
 	</dependencies>
-
+```
 To access SNAPSHOT builds, you need to declare the snapshot repository lookup in your pom.xml:
 
+```xml
 	...
 	<repositories>
 		...
@@ -388,9 +390,10 @@ To access SNAPSHOT builds, you need to declare the snapshot repository lookup in
 		</repository>
 	</repositories>
 	...
-
+```
 Previous versions are not found in the central Maven repository. To access them, you have to declare the project's internal staging or snapshot repository to your project's pom.xml:
 
+```xml
 	...
 	<repositories>
 		...
@@ -401,9 +404,10 @@ Previous versions are not found in the central Maven repository. To access them,
 		</repository>
 	</repositories>
 	...
+```
 
 If you want to be able to reference historic snapshot builds, you would extend the setup as follows:
-
+```xml
 	...
 	<repositories>
 		...
@@ -423,6 +427,7 @@ If you want to be able to reference historic snapshot builds, you would extend t
 		</repository>
 	</repositories>
 	...
+```
 
 * Please note that all versions of the plugin after 1.8.3 will not be distributed to the project's internal Maven repository any more, since they are now found in the central repository *
 
@@ -462,6 +467,7 @@ For Questions around the Plugin you can use this <http://groups.google.com/group
 ##### Configure Repository Credentials
 To be able to deploy a current snapshot or release build to the SVN based Maven repository, you will need to add the following lines to your local Maven settings, usually found in $HOME/.m2/settings.xml:
 
+```xml
 	...
 		<servers>
 			<server>
@@ -476,6 +482,7 @@ To be able to deploy a current snapshot or release build to the SVN based Maven 
 			</server>
 		</servers>
 	...
+```
 
 ##### Configure Code Signing Key
 The release process requires to sign the artifacts with a valid GnuPG key. The following steps assume that you have not setup a local GnuPG infrastructure yet.
