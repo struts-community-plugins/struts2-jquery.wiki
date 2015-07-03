@@ -6,6 +6,7 @@ A tag that creates an HTML element, that when clicked makes an asynchronous requ
 
 ### AJAX call to result div
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -21,7 +22,7 @@ A tag that creates an HTML element, that when clicked makes an asynchronous requ
 		</sj:a>
 	  </body>
 	</html>
-
+```
 
 ### AJAX call to multiple result divs with Highlight Effects
 
@@ -37,6 +38,7 @@ Supported Effects are
   
 For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jquery.com/UI/Effects)  
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -53,9 +55,11 @@ For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jqu
 		</sj:a>
 	  </body>
 	</html>
+```
 
 ### AJAX form submission
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -70,10 +74,11 @@ For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jqu
 		<sj:a formId="form" targets="div1">Submit form</sj:a>
 	  </body>
 	</html>
-
+```
 
 ### AJAX call to result div with events
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -108,9 +113,10 @@ For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jqu
 		<img id="indicator2" src="images/indicator.gif" alt="Loading..." style="display:none"/>    
 	  </body>
 	</html>
-
+```
 
 ## Attributes
+
 <table width="100%">
 	<tr>
 		<th align="left" valign="top"><h4>Name</h4></th>
