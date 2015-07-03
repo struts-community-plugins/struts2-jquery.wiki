@@ -6,6 +6,7 @@ The **head** tag renders required JavaScript code to configure jQuery and is req
 
 ## Head tag for base AJAX calls
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -15,12 +16,14 @@ The **head** tag renders required JavaScript code to configure jQuery and is req
 	  <body>
 	  </body>
 	</html>
+```
 
 ## Head tag for AJAX calls, Effects and Widgets with Default Indicator
 The **locale** attribute configures jQuery locale for datepicker. Default is **en** you can use all locales that are bundled with jQuery. e.g. "de, "fr", "ja", ...
 
 The default indicator is visible at every ajax request.
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -31,6 +34,7 @@ The default indicator is visible at every ajax request.
 		<img id="myDefaultIndicator" src="images/ajax-loader.gif" alt="Loading..." style="display:none"/>
 	  </body>
 	</html>
+```
 
 ## Themes
 
@@ -65,6 +69,7 @@ Built in themes from Plugin
  
 Sample usage:
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -74,6 +79,7 @@ Sample usage:
 	  <body>
 	  </body>
 	</html>
+```
 
 ### Custom Themes
 
@@ -86,6 +92,7 @@ Create and download your own theme with [jQuery ThemeRoller](http://jqueryui.com
    
 Sample usage:
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -96,6 +103,7 @@ Sample usage:
 	  <body>
 	  </body>
 	</html>
+```
 
 ## Attributes
 <table width="100%">
