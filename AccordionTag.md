@@ -1,77 +1,87 @@
 ## Introduction
 
-This Tag renders a accordion from a given list or an map.
+This tag renders a accordion from a given list or an map.
 
-For setup custom themes for the accordion take look at the [[Head Tag|HeadTag]]. 
+For setup custom themes for the accordion take look at the [[head tag|HeadTag]]. 
 
 ## Samples
 
-### Accordion with Items
+### Accordion with items
 
-	<s:url var="urlajax1" action="ajax1"/>
-	<s:url var="urlajax4" action="ajax4"/>
-	<sj:accordion id="accordion" heightStyle="content" animate="true">
-		<sj:accordionItem title="Mauris mauris ante">
-			<sj:div id="divInAccrodionItem1" href="%{urlajax1}"/>
-		</sj:accordionItem>
-		<sj:accordionItem title="Sed non urna">
-			Sed non urna. Donec et ante. Phasellus eu ligula. Vestibulum sit amet purus. Vivamus hendrerit, dolor at aliquet laoreet, mauris turpis porttitor velit, faucibus interdum tellus libero ac justo. Vivamus non quam. In suscipit faucibus urna.
-		</sj:accordionItem>
-		<sj:accordionItem title="Nam enim risus">
-			Nam enim risus, molestie et, porta ac, aliquam ac, risus. Quisque lobortis. Phasellus pellentesque purus in massa. Aenean in pede. Phasellus ac libero ac tellus pellentesque semper. Sed ac felis. Sed commodo, magna quis lacinia ornare, quam ante aliquam nisi, eu iaculis leo purus venenatis dui.
-		</sj:accordionItem>
-		<sj:accordionItem title="Cras dictum" onClickTopics="loadAccordionDiv">
-			<sj:div id="divInAccrodionItem4" href="%{urlajax4}" listenTopics="loadAccordionDiv" deferredLoading="true"/>
-		</sj:accordionItem>
-	</sj:accordion>
+```html
+<s:url var="urlajax1" action="ajax1"/>
+<s:url var="urlajax4" action="ajax4"/>
+<sj:accordion id="accordion" heightStyle="content" animate="true">
+	<sj:accordionItem title="Mauris mauris ante">
+		<sj:div id="divInAccrodionItem1" href="%{urlajax1}"/>
+	</sj:accordionItem>
+	<sj:accordionItem title="Sed non urna">
+		Sed non urna. Donec et ante. Phasellus eu ligula. Vestibulum sit amet purus. Vivamus hendrerit, dolor at aliquet laoreet, mauris turpis porttitor velit, faucibus interdum tellus libero ac justo. Vivamus non quam. In suscipit faucibus urna.
+	</sj:accordionItem>
+	<sj:accordionItem title="Nam enim risus">
+		Nam enim risus, molestie et, porta ac, aliquam ac, risus. Quisque lobortis. Phasellus pellentesque purus in massa. Aenean in pede. Phasellus ac libero ac tellus pellentesque semper. Sed ac felis. Sed commodo, magna quis lacinia ornare, quam ante aliquam nisi, eu iaculis leo purus venenatis dui.
+	</sj:accordionItem>
+	<sj:accordionItem title="Cras dictum" onClickTopics="loadAccordionDiv">
+		<sj:div id="divInAccrodionItem4" href="%{urlajax4}" listenTopics="loadAccordionDiv" deferredLoading="true"/>
+	</sj:accordionItem>
+</sj:accordion>
+```
 
 
-### Fill List in Action==
+### Fill List in Action
 
-	public class Test {
+```java
+public class AccordionAction {
 
-		private Map<String, String>        mylist;
+	private Map<String, String> mylist;
 
-		public String execute() {
-		        mylist = new HashMap<String, String>();
-		        mylist.put("Section 1", "Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.");
-		        mylist.put("Section 2", "Sed non urna. Donec et ante. Phasellus eu ligula. Vestibulum sit amet purus. Vivamus hendrerit, dolor at aliquet laoreet, mauris turpis porttitor velit, faucibus interdum tellus libero ac justo. Vivamus non quam. In suscipit faucibus urna.");
-		        mylist.put("Section 3", "Nam enim risus, molestie et, porta ac, aliquam ac, risus. Quisque lobortis. Phasellus pellentesque purus in massa. Aenean in pede. Phasellus ac libero ac tellus pellentesque semper. Sed ac felis. Sed commodo, magna quis lacinia ornare, quam ante aliquam nisi, eu iaculis leo purus venenatis dui.");
-		        mylist.put("Section 4", "Cras dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aenean lacinia mauris vel est. Suspendisse eu nisl. Nullam ut libero. Integer dignissim consequat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.");
+	public String execute() {
+		mylist = new HashMap<>();
+		mylist.put("Section 1", "Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.");
+		mylist.put("Section 2", "Sed non urna. Donec et ante. Phasellus eu ligula. Vestibulum sit amet purus. Vivamus hendrerit, dolor at aliquet laoreet, mauris turpis porttitor velit, faucibus interdum tellus libero ac justo. Vivamus non quam. In suscipit faucibus urna.");
+		mylist.put("Section 3", "Nam enim risus, molestie et, porta ac, aliquam ac, risus. Quisque lobortis. Phasellus pellentesque purus in massa. Aenean in pede. Phasellus ac libero ac tellus pellentesque semper. Sed ac felis. Sed commodo, magna quis lacinia ornare, quam ante aliquam nisi, eu iaculis leo purus venenatis dui.");
+		mylist.put("Section 4", "Cras dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aenean lacinia mauris vel est. Suspendisse eu nisl. Nullam ut libero. Integer dignissim consequat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.");
 
-		        return SUCCESS;
-		}
-
-		public Map<String, String> getMylist() {
-		        return mylist;
-		}
+		return SUCCESS;
 	}
 
-### Render Accordion
+	public Map<String, String> getMylist() {
+		return mylist;
+	}
+}
+```
 
+### Render accordion from list
+
+```html
 	<sj:accordion list="mylist"/>
+```
 
 Open the Accordion on mouse over.
 
+```html
 	<sj:accordion list="mylist" openOnMouseover="true"/>
+```
 
 
-### Accordion with AJAX Content
+### Accordion with AJAX content
 
-You can use the Attributes paramKeys and paramValues to append parameters to each URL.
+You can use the attributes paramKeys and paramValues to append parameters to each URL.
 
-	<s:url var="urlecho" action="echo"/>
-	<sj:accordion
-			id="accordionremote"
-			list="accordion"
-			listKey="title"
-			listValue="content"
-			paramKeys="echo"
-			paramValues="content"
-			href="%{urlecho}"
-			active="false"
-			heightStyle="content"
-			/>
+```html
+<s:url var="urlecho" action="echo"/>
+<sj:accordion
+	id="accordionremote"
+	list="accordion"
+	listKey="title"
+	listValue="content"
+	paramKeys="echo"
+	paramValues="content"
+	href="%{urlecho}"
+	active="false"
+	heightStyle="content"
+/>
+```
 
 ## Topics
 
