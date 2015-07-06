@@ -6,70 +6,73 @@ The TabbedPanel widget is primarily an AJAX component, where each tab can either
 
 For each tab you must specify an [[Tab Tag|TabTag]].
 
-For custom themes for the TabbedPanel take look at the [[HeadTag]] documentation.
+For custom themes for the tabbed panel take look at the [[HeadTag]] documentation.
 
 ## Samples
 
 ### TabbedPanel with Local Content
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head />
-	  </head>
-	  <body>
-	    <sj:tabbedpanel id="localtabs" cssClass="list">
-		                     <sj:tab id="tab1" target="tone" label="Local Tab One"/>
-		                     <sj:tab id="tab2" target="ttwo" label="Local Tab Two"/>
-		                     <sj:tab id="tab3" target="tthree" label="Local Tab Three"/>
-		                     <sj:tab id="tab4" target="tfour" label="Local Tab Four"/>
-		                     <div id="tone">Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi
-		                         metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin
-		                         viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.
-		                     </div>
-		                     <div id="ttwo">Sed non urna. Donec et ante. Phasellus eu ligula. Vestibulum sit amet purus. Vivamus hendrerit, dolor
-		                         at aliquet laoreet, mauris turpis porttitor velit, faucibus interdum tellus libero ac justo. Vivamus non quam.
-		                         In suscipit faucibus urna.
-		                     </div>
-		                     <div id="tthree">Nam enim risus, molestie et, porta ac, aliquam ac, risus. Quisque lobortis. Phasellus pellentesque
-		                         purus in massa. Aenean in pede. Phasellus ac libero ac tellus pellentesque semper. Sed ac felis. Sed commodo,
-		                         magna quis lacinia ornare, quam ante aliquam nisi, eu iaculis leo purus venenatis dui.
-		                     </div>
-		                     <div id="tfour">Cras dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis
-		                         egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aenean lacinia
-		                         mauris vel est. Suspendisse eu nisl. Nullam ut libero. Integer dignissim consequat lectus. Class aptent taciti
-		                         sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
-		                     </div>
-		                 </sj:tabbedpanel>
-	  </body>
-	</html>
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head />
+  </head>
+  <body>
+	<sj:tabbedpanel id="localtabs" cssClass="list">
+		 <sj:tab id="tab1" target="tone" label="Local Tab One"/>
+		 <sj:tab id="tab2" target="ttwo" label="Local Tab Two"/>
+		 <sj:tab id="tab3" target="tthree" label="Local Tab Three"/>
+		 <sj:tab id="tab4" target="tfour" label="Local Tab Four"/>
+		 <div id="tone">Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi
+			 metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin
+			 viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.
+		 </div>
+		 <div id="ttwo">Sed non urna. Donec et ante. Phasellus eu ligula. Vestibulum sit amet purus. Vivamus hendrerit, dolor
+			 at aliquet laoreet, mauris turpis porttitor velit, faucibus interdum tellus libero ac justo. Vivamus non quam.
+			 In suscipit faucibus urna.
+		 </div>
+		 <div id="tthree">Nam enim risus, molestie et, porta ac, aliquam ac, risus. Quisque lobortis. Phasellus pellentesque
+			 purus in massa. Aenean in pede. Phasellus ac libero ac tellus pellentesque semper. Sed ac felis. Sed commodo,
+			 magna quis lacinia ornare, quam ante aliquam nisi, eu iaculis leo purus venenatis dui.
+		 </div>
+		 <div id="tfour">Cras dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis
+			 egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aenean lacinia
+			 mauris vel est. Suspendisse eu nisl. Nullam ut libero. Integer dignissim consequat lectus. Class aptent taciti
+			 sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.
+		 </div>
+	 </sj:tabbedpanel>
+  </body>
+</html>
+```
 
 
-### TabbedPanel with Remote Content and preselected Tab
+### TabbedPanel with remote content and preselected tab
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head />
-	  </head>
-	  <body>
-	    <s:url var="remoteurl1" action="ajax1"/>
-	    <s:url var="remoteurl2" action="ajax2"/>
-	    <s:url var="remoteurl3" action="ajax3"/>
-	    <s:url var="remoteurl4" action="ajax4"/>
-	    <s:url var="remoteurl5" action="echo"/>
-	    <sj:tabbedpanel id="remotetabs" selectedTab="2" show="true" hide="'fade'" collapsible="true" sortable="true">
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head />
+  </head>
+  <body>
+	<s:url var="remoteurl1" action="ajax1"/>
+	<s:url var="remoteurl2" action="ajax2"/>
+	<s:url var="remoteurl3" action="ajax3"/>
+	<s:url var="remoteurl4" action="ajax4"/>
+	<s:url var="remoteurl5" action="echo"/>
+	<sj:tabbedpanel id="remotetabs" selectedTab="2" show="true" hide="'fade'" collapsible="true" sortable="true">
 		<sj:tab id="tab1" href="%{remoteurl1}" label="Remote Tab One"/>
 		<sj:tab id="tab2" href="%{remoteurl2}" label="Remote Tab Two"/>
 		<sj:tab id="tab3" href="%{remoteurl3}" label="Remote Tab Three" closable="true"/>
 		<sj:tab id="tab4" href="%{remoteurl4}" label="Remote Tab Four" closable="true"/>
 		<sj:tab id="tab5" formIds="echoForm" href="%{remoteurl5}" label="Echo Tab"/>
-	    </sj:tabbedpanel>
-	  </body>
-	</html>
-
+	</sj:tabbedpanel>
+  </body>
+</html>
+```
 
 ## Topics
 
