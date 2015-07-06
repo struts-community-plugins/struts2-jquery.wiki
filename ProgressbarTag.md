@@ -5,33 +5,42 @@ The Progressbar widget renders a jQuery UI based progressbar.
 
 ## Samples
 
-### Simple Progressbar
+### Progressbar with value
 
-	<sj:progressbar id="progressbar" value="33"/>
-
+```html
+<sj:progressbar id="progressbar" value="33"/>
+```
 
 ### Resizeable Progressbar
 
-	<sj:div id="progressbarWrapper" resizable="true" cssStyle="height:30px;" cssClass="ui-widget-default">
-	  <sj:progressbar id="progressbarresize" value="21" change="change" cssStyle="height: 100%;"/>
-	</sj:div>
+```html
+<sj:div id="progressbarWrapper" resizable="true" cssStyle="height:30px;" cssClass="ui-widget-default">
+  <sj:progressbar id="progressbarresize" value="21" cssStyle="height: 100%;"/>
+</sj:div>
+```
 
 
 ### Progressbar with change event
 **JavaScript:**
 
-    $.subscribe('mychangetopic', function(event,data) {
-        alert('value changed to : '+$("#progressbarchange").progressbar('option', 'value'));
-    });
-    $.subscribe('myclicktopic', function(event,data) {
-         $("#progressbarchange").progressbar( 'value' , parseInt( Math.random() * ( 90 ) ) );
-    });
+```javascript
+$.subscribe('mychangetopic', function(event,data) {
+	alert('value changed to : '+$("#progressbarchange").progressbar('option', 'value'));
+});
+$.subscribe('myclicktopic', function(event,data) {
+	 $("#progressbarchange").progressbar( 'value' , parseInt( Math.random() * ( 90 ) ) );
+});
+```
 
 **JSP Code:**
 
-    <sj:progressbar id="progressbarchange" value="21" onChangeTopics="mychangetopic"/>
-    <br />
-    <sj:a href="#" onClickTopics="myclicktopic" cssClass="buttonlink ui-state-default ui-corner-all"><span class="ui-icon ui-icon-refresh"></span>change value</sj:a>
+```html
+<sj:progressbar id="progressbarchange" value="21" onChangeTopics="mychangetopic"/>
+<br />
+<sj:a href="#" onClickTopics="myclicktopic" cssClass="buttonlink ui-state-default ui-corner-all">
+	<span class="ui-icon ui-icon-refresh"></span>change value
+</sj:a>
+```
 
 
 ## Topics
@@ -49,8 +58,6 @@ The Progressbar widget renders a jQuery UI based progressbar.
 	</tr>
 
 </table>
-
-
 
 ## Attributes
 
