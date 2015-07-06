@@ -1,125 +1,130 @@
 ## Introduction
 
-This tag generates an Autocompleter that can load content via JSON or handle a List.
+This tag generates an Autocompleter that can load content via JSON or handle a Java list of values.
 
-For custom themes for the Autocompleter take look at the [[Head Tag|HeadTag]].
+For custom themes for the Autocompleter take look at the [[head tag|HeadTag]].
 
 ## Samples
 
-### Action for Autocompleter
+### Java Action for Autocompleter
 
-This action can return Programming Languages as String Array or as JSON Result.
-Also it returns a List of Customers for the Autocompleter Select Box Example.
+This action returns a list of programming languages as string array or as JSON result.
+Also it returns a List of customers for the Autocompleter select box example.
 
-	@ParentPackage(value = "showcase")
-	public class Autocompleter extends ActionSupport
-	{
+```java
+@ParentPackage(value = "showcase")
+public class Autocompleter extends ActionSupport
+{
 
-		private static final long	serialVersionUID	= -3066791113091431706L;
-		private static String[]		staticLanguages		= {
-				"Actionscript (Flash)", "ABAP Objects", "Ada", "Aleph", "AppleScript", "Beta", "BlitzMax", "Boo", "C++", "C#", "Cecil", "Clarion", "Cobol ISO 2002", "CoDeSys", "CFML (ColdFusion Markup Language)", "Common Lisp Object System (CLOS)", "Component Pascal", "CorbaScript",
-				"D", "Delphi", "Eiffel", "Fpii", "Fortran - ab Fortran 2003", "Gambas", "IDL", "IDLscript", "incr Tcl", "Java", "JavaScript / ECMAScript", "Lexico", "Lingo", "Modula-3", "Modelica", "NewtonScript", "Oberon", "Objective-C", "Objective CAML", "Object Pascal", "Perl",
-				"PHP", "PowerBuilder", "Progress OpenEdge", "Python", "Ruby", "R", "Sather", "Scala", "Seed7", "Self", "Simula", "Smalltalk", "SuperCollider", "Superx++", "STOOOP", "Visual Basic", "Visual Basic .NET (VB.NET)", "Visual Basic Script", "Visual Objects", "XBase",
-				"XOTcl", "Zonnon"
-														};
+	private static final long	serialVersionUID	= -3066791113091431706L;
+	private static String[]		staticLanguages		= {
+		"Actionscript (Flash)", "ABAP Objects", "Ada", "Aleph", "AppleScript", "Beta", "BlitzMax", "Boo", "C++", "C#", "Cecil", "Clarion", "Cobol ISO 2002", "CoDeSys", "CFML (ColdFusion Markup Language)", "Common Lisp Object System (CLOS)", "Component Pascal", "CorbaScript",
+		"D", "Delphi", "Eiffel", "Fpii", "Fortran - ab Fortran 2003", "Gambas", "IDL", "IDLscript", "incr Tcl", "Java", "JavaScript / ECMAScript", "Lexico", "Lingo", "Modula-3", "Modelica", "NewtonScript", "Oberon", "Objective-C", "Objective CAML", "Object Pascal", "Perl",
+		"PHP", "PowerBuilder", "Progress OpenEdge", "Python", "Ruby", "R", "Sather", "Scala", "Seed7", "Self", "Simula", "Smalltalk", "SuperCollider", "Superx++", "STOOOP", "Visual Basic", "Visual Basic .NET (VB.NET)", "Visual Basic Script", "Visual Objects", "XBase",
+		"XOTcl", "Zonnon"
+	};
 
-		private String				term;
-		private String[]			languages			= Autocompleter.staticLanguages;
+	private String term;
+	private String[] languages = Autocompleter.staticLanguages;
 
-		@Actions( {
-				@Action(value = "/autocompleter-select", results = {
-					@Result(location = "autocompleter-select.jsp", name = "success")
-				}), @Action(value = "/autocompleter", results = {
-					@Result(location = "autocompleter.jsp", name = "success")
-				}), @Action(value = "/jsonlanguages", results = {
-					@Result(type = "json", name = "success", params = {
-							"root", "languages"
-					})
-				})
+	@Actions( {
+		@Action(value = "/autocompleter-select", results = {
+			@Result(location = "autocompleter-select.jsp", name = "success")
+		}), @Action(value = "/autocompleter", results = {
+			@Result(location = "autocompleter.jsp", name = "success")
+		}), @Action(value = "/jsonlanguages", results = {
+			@Result(type = "json", name = "success", params = {
+					"root", "languages"
+			})
 		})
-		public String execute() throws Exception {
-			if (term != null && term.length() > 1)
+	})
+	public String execute() throws Exception {
+		if (term != null && term.length() > 1)
+		{
+			ArrayList<String> tmp = new ArrayList<String>();
+			for (int i = 0; i < staticLanguages.length; i++)
 			{
-				ArrayList<String> tmp = new ArrayList<String>();
-				for (int i = 0; i < staticLanguages.length; i++)
+				if (StringUtils.contains(staticLanguages[i].toLowerCase(), term.toLowerCase()))
 				{
-					if (StringUtils.contains(staticLanguages[i].toLowerCase(), term.toLowerCase()))
-					{
-						tmp.add(staticLanguages[i]);
-					}
+					tmp.add(staticLanguages[i]);
 				}
-				languages = tmp.toArray(new String[tmp.size()]);
 			}
-			return SUCCESS;
+			languages = tmp.toArray(new String[tmp.size()]);
 		}
-
-		public String[] getLanguages() {
-			return languages;
-		}
-
-		public void setTerm(String term) {
-			this.term = term;
-		}
-
-		public List<Customer> getCustomers() {
-			return CustomerDAO.buildList();
-		}
+		return SUCCESS;
 	}
 
-### Autocompleter handle a String Array
+	public String[] getLanguages() {
+		return languages;
+	}
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-	   <sj:autocompleter id="languages" list="%{languages}"/>
-	  </body>
-	</html>
+	public void setTerm(String term) {
+		this.term = term;
+	}
 
+	public List<Customer> getCustomers() {
+		return CustomerDAO.buildList();
+	}
+}
+```
 
-### Autocompleter that handle a JSON Result
+### Autocompleter handle a string array
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-		<s:url var="remoteurl" action="jsonlanguages"/>
-	    <sj:autocompleter
-	    	id="languages"
-	    	href="%{remoteurl}"
-	    	delay="50"
-	    	loadMinimumCount="2"
-	    />
-	  </body>
-	</html>
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+   <sj:autocompleter id="languages" list="%{languages}"/>
+  </body>
+</html>
+```
 
+### Autocompleter that handle a JSON result
 
-### Autocompleter as Select Box
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+	<s:url var="remoteurl" action="jsonlanguages"/>
+	<sj:autocompleter
+		id="languages"
+		href="%{remoteurl}"
+		delay="50"
+		loadMinimumCount="2"
+	/>
+  </body>
+</html>
+```
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-	    			<sj:autocompleter
-	    				id="customers"
-	    				name="echo"
-	    				list="%{customers}"
-	    				listValue="name"
-	    				listKey="id"
-	    				selectBox="true"
-	    			/>
-	  </body>
-	</html>
+### Autocompleter as a select box
 
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+	<sj:autocompleter
+		id="customers"
+		name="echo"
+		list="%{customers}"
+		listValue="name"
+		listKey="id"
+		selectBox="true"
+	/>
+  </body>
+</html>
+```
 
 ## Topics
 
