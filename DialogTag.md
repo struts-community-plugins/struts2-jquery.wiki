@@ -1,108 +1,134 @@
 ## Introduction
 
-This tag generates an Dialog that can load content into the Dialog using an AJAX call.
+This tag generates an Dialog that can load content into the Dialog using an AJAX call to action.
 
-For custom themes for the Dialog take look at the [[Head Tag|HeadTag]].
+For custom themes for the Dialog take look at the [[head tag|HeadTag]].
 
 ## Samples
 
-### Local Dialog
+### Dialog with local static content
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-	    <sj:dialog id="mydialog1" title="Local Dialog">
-	     Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.
-	   </sj:dialog>
-	  </body>
-	</html>
-
-
-### Remote Dialog
-
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-	    <s:url var="remoteurl" action="myremoteaction"/>
-	    <sj:dialog id="mydialog2" href="%{remoteurl}" title="Remote Dialog"/>
-	  </body>
-	</html>
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+	<sj:dialog id="mydialog1" title="Local Dialog">
+	 Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.
+   </sj:dialog>
+  </body>
+</html>
+```
 
 
-### Remote Dialog open on Click
+### Dialog with content from AJAX action call
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-	    <s:url var="remoteurl" action="myremoteaction"/>
-	    <sj:dialog id="mydialog3" href="%{remoteurl}" title="Remote Dialog open on Click" autoOpen="false"/>
-	   <sj:a openDialog="mydialog3">Open Dialog</sj:a>
-	  </body>
-	</html>
-
-
-### Modal Remote Dialog with Effects
-
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	  </head>
-	  <body>
-	    <s:url var="remoteurl" action="myremoteaction"/>
-	    <sj:dialog id="mydialog4" href="%{remoteurl}" title="Modal Remote Dialog with Effects" modal="true" showEffect="slide" hideEffect="explode"/>
-	  </body>
-	</html>
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+	<s:url var="remoteurl" action="myremoteaction"/>
+	<sj:dialog id="mydialog2" href="%{remoteurl}" title="Remote Dialog"/>
+  </body>
+</html>
+```
 
 
-### Dialog with Buttons
+### Remote Dialog which opens on link click
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<html>
-	  <head>
-	    <sj:head jqueryui="true"/>
-	     <script type="text/javascript">
-	      function okButton(){
-	       alert('OK Button pressed!');
-	     };
-	     function cancelButton(){
-	      alert('Cancel Button pressed!');
-	      $('#mybuttondialog').dialog('close');
-	     };
-	   </script>
-	  </head>
-	  <body>
-	    <sj:dialog
-	    	id="mybuttondialog"
-	    	buttons="{
-	    		'OK':function() { okButton(); },
-	    		'Cancel':function() { cancelButton(); }
-	    		}"
-	    	autoOpen="false"
-	    	modal="true"
-	    	title="Dialog with Buttons"
-	    >
-	     Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.
-	    </sj:dialog>
-	  </body>
-	</html>
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+	<s:url var="remoteurl" action="myremoteaction"/>
+	<sj:dialog 
+		id="mydialog3" 
+		href="%{remoteurl}" 
+		title="Remote Dialog open on Click" 
+		autoOpen="false" 
+		openTopics="openDialog" 
+		closeTopics="closeDialog"
+	/>
+	<sj:a openDialog="mydialog3">Open Dialog</sj:a>
+	<sj:a onClickTopics="openDialog">Open Dialog with topic</sj:a>
+	<sj:a onClickTopics="closeDialog">Close Dialog with topic</sj:a>
+  </body>
+</html>
+```
+
+### Modal Dialog with remote content and effects
+
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+  </head>
+  <body>
+	<s:url var="remoteurl" action="myremoteaction"/>
+	<sj:dialog 
+		id="mydialog4" 
+		href="%{remoteurl}" 
+		title="Dialog with remote content and effects" 
+		modal="true" 
+		showEffect="slide" 
+		hideEffect="explode"
+	/>
+  </body>
+</html>
+```
+
+
+### Dialog with buttons in the footer
+
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<html>
+  <head>
+	<sj:head jqueryui="true"/>
+	 <script type="text/javascript">
+	  function okButton(){
+	   alert('OK Button pressed!');
+	 };
+	 function cancelButton(){
+	  alert('Cancel Button pressed!');
+	  $('#mybuttondialog').dialog('close');
+	 };
+   </script>
+  </head>
+  <body>
+	<sj:dialog
+		id="mybuttondialog"
+		buttons="{
+			'OK':function() { okButton(); },
+			'Cancel':function() { cancelButton(); }
+			}"
+		autoOpen="false"
+		modal="true"
+		title="Dialog with Buttons"
+	>
+	 Mauris mauris ante, blandit et, ultrices a, suscipit eget, quam. Integer ut neque. Vivamus nisi metus, molestie vel, gravida in, condimentum sit amet, nunc. Nam a nibh. Donec suscipit eros. Nam mi. Proin viverra leo ut odio. Curabitur malesuada. Vestibulum a velit eu ante scelerisque vulputate.
+	</sj:dialog>
+  </body>
+</html>
+```
 
 
 ## Topics
+
 <table>
 	<tr>
 		<th>Topic</th>
