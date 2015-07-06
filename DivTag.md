@@ -6,6 +6,7 @@ This tag generates an HTML div that loads its content using an ajax call, via th
 
 ### Load content into div
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -18,8 +19,7 @@ This tag generates an HTML div that loads its content using an ajax call, via th
 		<sj:div href="%{ajaxTest}">Initial Content</sj:div>
 	  </body>
 	</html>
-
-
+```
 ### Load content into div with indicator and Effects
 
 For effects set **jqueryui="true"** in the _sj:head_ tag.
@@ -35,6 +35,7 @@ Supported effects:
   
 For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jquery.com/UI/Effects)  
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -48,9 +49,11 @@ For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jqu
 		</sj:div>
 	  </body>
 	</html>
+```
 
 ### Load content into div with events
 
+```html
 	<%@ taglib prefix="s" uri="/struts-tags"%>
 	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
 	<html>
@@ -85,9 +88,10 @@ For **effectOptions** please look at the [jQuery UI Effects API](http://docs.jqu
 		</sj:div>
 	  </body>
 	</html>
-
+```
 
 ## Attributes
+
 <table width="100%">
 	<tr>
 		<th align="left" valign="top"><h4>Name</h4></th>
