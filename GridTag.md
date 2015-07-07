@@ -2,7 +2,7 @@
 
 A tag that renders a dynamic AJAX based data table. The grid tag is based on the [[jqGrid plugin|http://www.trirand.com/blog/]].
 
-For custom locals use the [[Head Tag|HeadTag]]
+For custom locals use the [[head tag|HeadTag]]
 
 ## Samples
 
@@ -20,83 +20,81 @@ For custom locals use the [[Head Tag|HeadTag]]
 
 Enable JSON support in your Struts2 web application.
 
-* Use the json plugin that is distributed by struts2 since version 2.1.8
+* Use the json plugin that is distributed by Struts2 since version 2.1.8
 * Copy struts2-json-plugin-2.x.x.jar in your WEB-INF/lib path.
 * Enable json results for your package in struts2.xml config file.
 
-
-	    <package name="showcase" extends="struts-default,json-default" namespace="/">
-	    </package>
+```xml
+<package name="showcase" extends="struts-default,json-default" namespace="/">
+</package>
+```
 
 ### Create a JSON action
 
 Create a Struts2 action that return a valid JSON result.
 
-	@ParentPackage(value = "showcase")
-	public class JsonDataProvider extends ActionSupport {
+```java
+@ParentPackage(value = "showcase")
+public class JsonDataProvider extends ActionSupport {
 
-	  //Your result List
-	  private List<Customer>      gridModel;
+  //Your result List
+  private List<Customer>      gridModel;
 
-	  //get how many rows we want to have into the grid - rowNum attribute in the grid
-	  private Integer             rows             = 0;
+  //get how many rows we want to have into the grid - rowNum attribute in the grid
+  private Integer             rows             = 0;
 
-	  //Get the requested page. By default grid sets this to 1.
-	  private Integer             page             = 0;
+  //Get the requested page. By default grid sets this to 1.
+  private Integer             page             = 0;
 
-	  // sorting order - asc or desc
-	  private String              sord;
+  // sorting order - asc or desc
+  private String              sord;
 
-	  // get index row - i.e. user click to sort.
-	  private String              sidx;
+  // get index row - i.e. user click to sort.
+  private String              sidx;
 
-	  // Search Field
-	  private String              searchField;
+  // Search Field
+  private String              searchField;
 
-	  // The Search String
-	  private String              searchString;
+  // The Search String
+  private String              searchString;
 
-	  // he Search Operation ['eq','ne','lt','le','gt','ge','bw','bn','in','ni','ew','en','cn','nc']
-	  private String              searchOper;
+  // he Search Operation ['eq','ne','lt','le','gt','ge','bw','bn','in','ni','ew','en','cn','nc']
+  private String              searchOper;
 
-	  // Your Total Pages
-	  private Integer             total            = 0;
+  // Your Total Pages
+  private Integer             total            = 0;
 
-	  // All Record
-	  private Integer             records          = 0;
+  // All Record
+  private Integer             records          = 0;
 
-	  @Actions( {
-	    @Action(value = "/jsontable", results = {
-	      @Result(name = "success", type = "json")
-	    })
-	  })
-	  public String execute()
-	  {
+  @Actions({
+	@Action(value = "/jsontable", results = {
+	  @Result(name = "success", type = "json")
+	})
+  })
+  public String execute() {
+	int to = (rows * page);
+	int from = to - rows;
 
-	    int to = (rows * page);
-	    int from = to - rows;
+	//Count Rows (select count(*) from custumer)
+	records = CustumerDAO.count()
 
+	//Your logic to search and select the required data.
+	gridModel = CustumerDAO.find(from, to);
 
-	    //Count Rows (select count(*) from custumer)
-	    records = CustumerDAO.count()
+	//calculate the total pages for the query
+	total =(int) Math.ceil((double)records / (double)rows);
 
-	    //Your logic to search and select the required data.
-	    gridModel = CustumerDAO.find(from, to);
+	return SUCCESS;
+  }
 
-	    //calculate the total pages for the query
-	    total =(int) Math.ceil((double)records / (double)rows);
+  public String getJSON() {
+	return execute();
+  }
 
-	    return SUCCESS;
-	  }
-
-	  public String getJSON()
-	  {
-	    return execute();
-	  }
-
-	  //Getters and Setters for Attributes
-	}
-
+  //Getters and Setters for Attributes
+}
+```
 
 ### Using tags to render the grid
 
@@ -108,32 +106,34 @@ Create a Struts2 action that return a valid JSON result.
 
 #### Enable jQuery grid plugin in your head tag
 
-	<sj:head jqueryui="true" jquerytheme="redmond" />
+```html
+<sj:head jqueryui="true" jquerytheme="redmond" />
+```
 
 #### Add grid and [[grid columns|GridColumnTag]] to your page
 
-	<s:url var="remoteurl" action="json-data-provider"/>
-	<sjg:grid
-		id="gridtable"
-		caption="Customer Examples"
-		dataType="json"
-		href="%{remoteurl}"
-		pager="true"
-		gridModel="gridModel"
-		rowList="10,15,20"
-		rowNum="15"
-		rownumbers="true"
-	>
-		<sjg:gridColumn name="id" index="id" title="ID" formatter="integer" sortable="false"/>
-		<sjg:gridColumn name="name" index="name" title="Name" sortable="true"/>
-		<sjg:gridColumn name="country" index="country" title="Country" sortable="false"/>
-		<sjg:gridColumn name="city" index="city" title="City" sortable="false"/>
-		<sjg:gridColumn name="creditLimit" index="creditLimit" title="Credit Limit" formatter="currency" sortable="false"/>
-	</sjg:grid>
-
+```html
+<s:url var="remoteurl" action="json-data-provider"/>
+<sjg:grid
+	id="gridtable"
+	caption="Customer Examples"
+	dataType="json"
+	href="%{remoteurl}"
+	pager="true"
+	gridModel="gridModel"
+	rowList="10,15,20"
+	rowNum="15"
+	rownumbers="true"
+>
+	<sjg:gridColumn name="id" index="id" title="ID" formatter="integer" sortable="false"/>
+	<sjg:gridColumn name="name" index="name" title="Name" sortable="true"/>
+	<sjg:gridColumn name="country" index="country" title="Country" sortable="false"/>
+	<sjg:gridColumn name="city" index="city" title="City" sortable="false"/>
+	<sjg:gridColumn name="creditLimit" index="creditLimit" title="Credit Limit" formatter="currency" sortable="false"/>
+</sjg:grid>
+```
 
 ## Topics
-
 
 <table>
 	<tr>
