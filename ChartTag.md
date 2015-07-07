@@ -6,195 +6,193 @@ The chart modul is based on the [[jquery flot|https://github.com/flot/flot]] pro
 
 ![Struts2 jQuery Chart Plugin](http://www.jgeppert.com/struts2-jquery/struts2-jquery-charts.png)
 
-For each data series you must specify an [[Chart Data Tag|ChartDataTag]].
+For each data series you must specify an [[chart data tag|ChartDataTag]].
 
 To use this features you need to copy the struts2-jquery-chart-plugin.jar into your WEB-INF/lib path or add it to your maven dependencies.
 
 
-	<dependencies>
-	    ...
-	    <dependency>
+```xml
+<dependencies>
+	...
+	<dependency>
 		<groupId>com.jgeppert.struts2.jquery</groupId>
 		<artifactId>struts2-jquery-plugin</artifactId>
 		<version>X.X.X</version>
-	    </dependency>
-	    <dependency>
+	</dependency>
+	<dependency>
 		<groupId>com.jgeppert.struts2.jquery</groupId>
 		<artifactId>struts2-jquery-chart-plugin</artifactId>
 		<version>X.X.X</version>
-	    </dependency>
-	    ...
-	</dependencies>
-
+	</dependency>
+	...
+</dependencies>
+```
 
 ## Samples
 
-### Source for the Java action used in follwing examples==
+### Source for the Java action used in following examples
 
-	public class Charts extends ActionSupport {
+```java
+public class Charts extends ActionSupport {
 
-	  private List<Point>           points;
-	  private List<Point>           pointsWithNull;
-	  private List<ListValue>       objList;
-	  private Map<Integer, Integer> pointsFromMap;
-	  private Map<Date, Integer>    dateFromMap;
-	  private String                minTime;
-	  private String                maxTime;
+  private List<Point>           points;
+  private List<Point>           pointsWithNull;
+  private List<ListValue>       objList;
+  private Map<Integer, Integer> pointsFromMap;
+  private Map<Date, Integer>    dateFromMap;
+  private String                minTime;
+  private String                maxTime;
 
-	  @Actions( {
-	      @Action(value = "/charts", results = {
-		@Result(location = "charts.jsp", name = "success")
-	      }), @Action(value = "/jsonchartdata", results = {
-		@Result(location = "charts.jsp", name = "success")
-	      })
+  @Actions( {
+	  @Action(value = "/charts", results = {
+	@Result(location = "charts.jsp", name = "success")
+	  }), @Action(value = "/jsonchartdata", results = {
+	@Result(location = "charts.jsp", name = "success")
 	  })
-	  public String execute() throws Exception
-	  {
-	    points = new LinkedList<Point>();
+  })
+  public String execute() throws Exception
+  {
+	points = new LinkedList<Point>();
 
-	    points.add(new Point(0, 3));
-	    points.add(new Point(4, 8));
-	    points.add(new Point(8, 5));
-	    points.add(new Point(9, 13));
+	points.add(new Point(0, 3));
+	points.add(new Point(4, 8));
+	points.add(new Point(8, 5));
+	points.add(new Point(9, 13));
 
-	    pointsWithNull = new LinkedList<Point>();
+	pointsWithNull = new LinkedList<Point>();
 
-	    pointsWithNull.add(new Point(0, 12));
-	    pointsWithNull.add(new Point(7, 12));
-	    pointsWithNull.add(null);
-	    pointsWithNull.add(new Point(7, 2));
-	    pointsWithNull.add(new Point(12, 2));
+	pointsWithNull.add(new Point(0, 12));
+	pointsWithNull.add(new Point(7, 12));
+	pointsWithNull.add(null);
+	pointsWithNull.add(new Point(7, 2));
+	pointsWithNull.add(new Point(12, 2));
 
-	    pointsFromMap = new HashMap<Integer, Integer>();
-	    pointsFromMap.put(2, 5);
-	    pointsFromMap.put(3, 6);
-	    pointsFromMap.put(4, 7);
-	    pointsFromMap.put(5, 8);
-	    pointsFromMap.put(6, 7);
-	    pointsFromMap.put(7, 6);
+	pointsFromMap = new HashMap<Integer, Integer>();
+	pointsFromMap.put(2, 5);
+	pointsFromMap.put(3, 6);
+	pointsFromMap.put(4, 7);
+	pointsFromMap.put(5, 8);
+	pointsFromMap.put(6, 7);
+	pointsFromMap.put(7, 6);
 
-	    dateFromMap = new TreeMap<Date, Integer>();
-	    Calendar calendar = Calendar.getInstance();
-	    calendar.add(Calendar.YEAR, -2);
+	dateFromMap = new TreeMap<Date, Integer>();
+	Calendar calendar = Calendar.getInstance();
+	calendar.add(Calendar.YEAR, -2);
 
-	    minTime = "" + calendar.getTime().getTime();
-	    System.out.println("minTime : " + minTime);
+	minTime = "" + calendar.getTime().getTime();
+	System.out.println("minTime : " + minTime);
 
-	    Random generator = new Random();
-	    for (int i = 1; i <= 24; i++)
-	    {
-	      dateFromMap.put(calendar.getTime(), generator.nextInt(100));
-	      calendar.add(Calendar.MONTH, +1);
-	    }
-	    maxTime = "" + calendar.getTime().getTime();
-	    System.out.println("maxTime : " + maxTime);
+	Random generator = new Random();
+	for (int i = 1; i <= 24; i++) {
+	  dateFromMap.put(calendar.getTime(), generator.nextInt(100));
+	  calendar.add(Calendar.MONTH, +1);
+	}
+	maxTime = "" + calendar.getTime().getTime();
+	System.out.println("maxTime : " + maxTime);
 
-	    objList = new ArrayList<ListValue>();
-	    for (int i = 1; i <= 24; i++)
-	    {
-	      objList.add(new ListValue("" + i, "" + generator.nextInt(30)));
-	    }
-
-	    return SUCCESS;
-	  }
-
-	  public List<Point> getPoints()
-	  {
-	    return points;
-	  }
-
-	  public List<Point> getPointsWithNull()
-	  {
-	    return pointsWithNull;
-	  }
-
-	  public Map<Integer, Integer> getPointsFromMap()
-	  {
-	    return pointsFromMap;
-	  }
-
-	  public Map<Date, Integer> getDateFromMap()
-	  {
-	    return dateFromMap;
-	  }
-
-	  public String getMinTime()
-	  {
-	    return minTime;
-	  }
-
-	  public String getMaxTime()
-	  {
-	    return maxTime;
-	  }
-
-	  public List<ListValue> getObjList()
-	  {
-	    return objList;
-	  }
+	objList = new ArrayList<ListValue>();
+	for (int i = 1; i <= 24; i++) {
+	  objList.add(new ListValue("" + i, "" + generator.nextInt(30)));
 	}
 
+	return SUCCESS;
+  }
+
+  public List<Point> getPoints()
+  {
+	return points;
+  }
+
+  public List<Point> getPointsWithNull()
+  {
+	return pointsWithNull;
+  }
+
+  public Map<Integer, Integer> getPointsFromMap()
+  {
+	return pointsFromMap;
+  }
+
+  public Map<Date, Integer> getDateFromMap()
+  {
+	return dateFromMap;
+  }
+
+  public String getMinTime()
+  {
+	return minTime;
+  }
+
+  public String getMaxTime()
+  {
+	return maxTime;
+  }
+
+  public List<ListValue> getObjList()
+  {
+	return objList;
+  }
+}
+```
 
 ### Source for the Java action used in AJAX examples as JSON data provider
 
-	public class JsonChartData extends ActionSupport {
+```java
+public class JsonChartData extends ActionSupport {
 
-	  private static final long   serialVersionUID = 6659512910595305843L;
-	  private List<ListValue>     objList;
-	  private Map<Double, Double> doubleMap;
+  private static final long   serialVersionUID = 6659512910595305843L;
+  private List<ListValue>     objList;
+  private Map<Double, Double> doubleMap;
 
-	  @Actions( {
-	    @Action(value = "/json-chart-data", results = {
-	      @Result(name = "success", type = "json")
-	    })
-	  })
-	  public String execute()
-	  {
+  @Actions({
+	@Action(value = "/json-chart-data", results = {
+	  @Result(name = "success", type = "json")
+	})
+  })
+  public String execute()
+  {
 
-	    objList = new ArrayList<ListValue>();
-	    doubleMap = new TreeMap<Double, Double>();
+	objList = new ArrayList<ListValue>();
+	doubleMap = new TreeMap<Double, Double>();
 
-	    Random generator = new Random();
-	    for (int i = 1; i <= 24; i++)
-	    {
-	      doubleMap.put(Double.valueOf("" + i), generator.nextDouble() * 10.0);
-	    }
-
-	    for (int i = 1; i <= 24; i++)
-	    {
-	      objList.add(new ListValue("" + i, "" + generator.nextInt(30)));
-	    }
-
-	    return SUCCESS;
-	  }
-
-	  public String getJSON()
-	  {
-	    return execute();
-	  }
-
-	  public List<ListValue> getObjList()
-	  {
-	    return objList;
-	  }
-
-	  public void setObjList(List<ListValue> objList)
-	  {
-	    this.objList = objList;
-	  }
-
-	  public Map<Double, Double> getDoubleMap()
-	  {
-	    return doubleMap;
-	  }
-
-	  public void setDoubleMap(Map<Double, Double> doubleMap)
-	  {
-	    this.doubleMap = doubleMap;
-	  }
+	Random generator = new Random();
+	for (int i = 1; i <= 24; i++) {
+	  doubleMap.put(Double.valueOf("" + i), generator.nextDouble() * 10.0);
 	}
 
+	for (int i = 1; i <= 24; i++) {
+	  objList.add(new ListValue("" + i, "" + generator.nextInt(30)));
+	}
 
+	return SUCCESS;
+  }
+
+  public String getJSON()
+  {
+	return execute();
+  }
+
+  public List<ListValue> getObjList()
+  {
+	return objList;
+  }
+
+  public void setObjList(List<ListValue> objList)
+  {
+	this.objList = objList;
+  }
+
+  public Map<Double, Double> getDoubleMap()
+  {
+	return doubleMap;
+  }
+
+  public void setDoubleMap(Map<Double, Double> doubleMap)
+  {
+	this.doubleMap = doubleMap;
+  }
+}
+```
 
 ### Chart with values from a list and a map
 
@@ -224,150 +222,148 @@ This chart handles list with java.awt.Point objects and a map with integer value
 
 This chart handle a list of objects and publish topics when user select a point or hover the grid.
 
-	<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
+```html
+<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
 
-	<script type="text/javascript">
-		$.subscribe('chartHover', function(event, data) {
-			$("#topicsHover").text(event.originalEvent.pos.x.toFixed(2)+','+event.originalEvent.pos.y.toFixed(2));
-		});
-		$.subscribe('chartClick', function(event, data) {
-			var item = event.originalEvent.item;
-			if (item) {
-				$("#topicsClick").text("You clicked point " + item.dataIndex + " ("+item.datapoint[0]+","+item.datapoint[1]+") in " + item.series.label + ".");
-				event.originalEvent.plot.highlight(item.series, item.datapoint);
-			}
-		});
-	</script>
+<script type="text/javascript">
+	$.subscribe('chartHover', function(event, data) {
+		$("#topicsHover").text(event.originalEvent.pos.x.toFixed(2)+','+event.originalEvent.pos.y.toFixed(2));
+	});
+	$.subscribe('chartClick', function(event, data) {
+		var item = event.originalEvent.item;
+		if (item) {
+			$("#topicsClick").text("You clicked point " + item.dataIndex + " ("+item.datapoint[0]+","+item.datapoint[1]+") in " + item.series.label + ".");
+			event.originalEvent.plot.highlight(item.series, item.datapoint);
+		}
+	});
+</script>
 
-	<div id="topicsHover"></div>
-	<div id="topicsClick"></div>
+<div id="topicsHover"></div>
+<div id="topicsClick"></div>
 
-	<sjc:chart
-		id="chartObjects"
-		cssStyle="width: 600px; height: 400px;"
-		onClickTopics="chartClick"
-		onHoverTopics="chartHover"
-	>
-		<sjc:chartData
-			label="List with Objects"
-			list="objList"
-			listKey="myKey"
-			listValue="myValue"
-			points="{ show: true }"
-			lines="{ show: true }"
-			clickable="true"
-			hoverable="true"
-		/>
-	</sjc:chart>
-
+<sjc:chart
+	id="chartObjects"
+	cssStyle="width: 600px; height: 400px;"
+	onClickTopics="chartClick"
+	onHoverTopics="chartHover"
+>
+	<sjc:chartData
+		label="List with Objects"
+		list="objList"
+		listKey="myKey"
+		listValue="myValue"
+		points="{ show: true }"
+		lines="{ show: true }"
+		clickable="true"
+		hoverable="true"
+	/>
+</sjc:chart>
+```
 
 ### Chart with date values
 
-This chart handle a date and integer map where the xaxis is formated as an time axis.
+This chart handle a date and integer map where the xaxis is formatted as an time axis.
 
+```html
+<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
 
-	<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
+<sjc:chart
+	id="chartDate"
+	xaxisMode="time"
+	xaxisTimeformat="%0m.%y"
+	xaxisMin="%{minTime}"
+	xaxisMax="%{maxTime}"
+	xaxisColor="#666"
+	xaxisTickSize="[2, 'month']"
+	xaxisTickColor="#aaa"
+	xaxisPosition="top"
+	yaxisPosition="right"
+	yaxisTickSize="10"
+	cssStyle="width: 600px; height: 400px;"
+>
+	<sjc:chartData
+		label="Map -Date, Integer-"
+		list="dateFromMap"
+		color="#990066"
+		bars="{ show: true }"
+	/>
+</sjc:chart>
+```
 
-	<sjc:chart
-		id="chartDate"
-		xaxisMode="time"
-		xaxisTimeformat="%0m.%y"
-		xaxisMin="%{minTime}"
-		xaxisMax="%{maxTime}"
-		xaxisColor="#666"
-		xaxisTickSize="[2, 'month']"
-		xaxisTickColor="#aaa"
-		xaxisPosition="top"
-		yaxisPosition="right"
-		yaxisTickSize="10"
-		cssStyle="width: 600px; height: 400px;"
-	>
-		<sjc:chartData
-			label="Map -Date, Integer-"
-			list="dateFromMap"
-			color="#990066"
-			bars="{ show: true }"
-		/>
-	</sjc:chart>
-
-
-
-### Chart with AJAX Data
+### Chart with AJAX data
 
 A chart that loads data with JSON AJAX request. The data is reloadable and the data of the map example loads only on user interaction.
 
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
-
-	<s:url var="chartDataUrl" action="json-chart-data"/>
-	<sjc:chart
-		id="chartAjax"
-		legendLabelBoxBorderColor="#990033"
-		legendPosition="ne"
-		legendShow="#ccc"
-		cssStyle="width: 600px; height: 400px;"
-	>
-		<sjc:chartData
-			label="Map -Double, Double-"
-			href="%{chartDataUrl}"
-			list="doubleMap"
-			deferredLoading="true"
-			reloadTopics="reloadMap"
-		/>
-		<sjc:chartData
-			label="List -ListValue-"
-			href="%{chartDataUrl}"
-			list="objList"
-			listKey="myKey"
-			listValue="myValue"
-			reloadTopics="reloadList"
-		/>
-	</sjc:chart>
-	<sj:a onClickTopics="reloadMap" button="true" buttonIcon="ui-icon-refresh">Load/Reload Map</sj:a>
-	<sj:a onClickTopics="reloadList" button="true" buttonIcon="ui-icon-refresh">Reload List</sj:a>
-
-
+<s:url var="chartDataUrl" action="json-chart-data"/>
+<sjc:chart
+	id="chartAjax"
+	legendLabelBoxBorderColor="#990033"
+	legendPosition="ne"
+	legendShow="#ccc"
+	cssStyle="width: 600px; height: 400px;"
+>
+	<sjc:chartData
+		label="Map -Double, Double-"
+		href="%{chartDataUrl}"
+		list="doubleMap"
+		deferredLoading="true"
+		reloadTopics="reloadMap"
+	/>
+	<sjc:chartData
+		label="List -ListValue-"
+		href="%{chartDataUrl}"
+		list="objList"
+		listKey="myKey"
+		listValue="myValue"
+		reloadTopics="reloadList"
+	/>
+</sjc:chart>
+<sj:a onClickTopics="reloadMap" button="true" buttonIcon="ui-icon-refresh">Load/Reload Map</sj:a>
+<sj:a onClickTopics="reloadList" button="true" buttonIcon="ui-icon-refresh">Reload List</sj:a>
+```
 
 ### Pie Chart
 
-
 ![Struts2 jQuery Chart Plugin - Pie Chart](http://www.jgeppert.com/struts2-jquery/struts2-jquery-charts-pie.png)
 
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjc" uri="/struts-jquery-chart-tags"%>
 
-	<sjc:chart
-		id="chartPie"
-		cssStyle="width: 600px; height: 400px;"
-		pie="true"
-		pieLabel="true"
-	>
-		<sjc:chartData
-			id="pieSerie1"
-			label="Serie 1"
-			data="10"
-		/>
-		<sjc:chartData
-			id="pieSerie2"
-			label="Serie 2"
-			data="3"
-		/>
-		<sjc:chartData
-			id="pieSerie3"
-			label="Serie 3"
-			data="17"
-		/>
-		<sjc:chartData
-			id="pieSerie4"
-			label="Serie 4"
-			data="37"
-		/>
-	</sjc:chart>
-
-
+<sjc:chart
+	id="chartPie"
+	cssStyle="width: 600px; height: 400px;"
+	pie="true"
+	pieLabel="true"
+>
+	<sjc:chartData
+		id="pieSerie1"
+		label="Serie 1"
+		data="10"
+	/>
+	<sjc:chartData
+		id="pieSerie2"
+		label="Serie 2"
+		data="3"
+	/>
+	<sjc:chartData
+		id="pieSerie3"
+		label="Serie 3"
+		data="17"
+	/>
+	<sjc:chartData
+		id="pieSerie4"
+		label="Serie 4"
+		data="37"
+	/>
+</sjc:chart>
+```
 
 ## Topics
 
