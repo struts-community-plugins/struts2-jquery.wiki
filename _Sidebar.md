@@ -21,7 +21,7 @@
     * [[Menu|MenuTag]]
       * [[MenuItem|MenuItemTag]]
     * [[Chart|ChartTag]]
-      * [[ChartData|Chart DataTag]]
+      * [[Chart Data|ChartDataTag]]
     * [[Grid|GridTag]]
       * [[Grid Column|GridColumnTag]]
       * [[Search a Grid|SearchGrid]]
