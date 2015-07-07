@@ -6,12 +6,16 @@ A tag that renders a single menu item.
 
 ### Menu item as normal link
 
-	<sj:menuItem title="Struts2" href="http://struts.apache.org"/>
+```html
+<sj:menuItem title="Struts2" href="http://struts.apache.org"/>
+```
 
 ### Menu item as AJAX link
 
-        <s:url var="ajax1" value="/ajax1.action"/>
-        <sj:menuItem title="Ajax 1" href="%{ajax1}" targets="result"/>
+```html
+<s:url var="ajax1" value="/ajax1.action"/>
+<sj:menuItem title="Ajax 1" href="%{ajax1}" targets="result"/>
+```
 
 ## Attributes
 
