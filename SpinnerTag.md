@@ -1,50 +1,54 @@
 ## Introduction
 
-The Spinner widget renders a jQuery UI based spinner as form control.
+The spinner widget renders a jQuery UI based spinner as form control.
 Take a look at the [[Showcase|http://struts.jgeppert.com/struts2-jquery-showcase/index.action]] to see what this tag provides.
 
 ![Struts2 jQuery Plugin - Spinner Tag](http://www.jgeppert.com/struts2-jquery/struts2-jquery-spinner.png)
 
 ## Samples
 
-### Simple Spinner
+### Spinner
 
-	<sj:spinner name="spinner1" id="spinner1"/>
-
+```html
+<sj:spinner name="spinner1" id="spinner1"/>
+```
 
 ### Slider with maximum and minimum range
 
-    <sj:spinner
-    	name="spinner2"
-    	id="spinner2"
-    	min="5"
-    	max="50"
-    	step="2"
-    	value="25"/>
-
+```html
+<sj:spinner
+	name="spinner2"
+	id="spinner2"
+	min="5"
+	max="50"
+	step="2"
+	value="25"
+/>
+```
 
 ### Spinner with currency format and mouse wheel supports
 
-For a Country/Language specific formatting of your spinner value, you can use the [[jQuery Globalize|https://github.com/jquery/globalize]] Project.
+For a country/language specific formatting of your spinner value, you can use the [[jQuery Globalize|https://github.com/jquery/globalize]] project.
 
 
-	<script type="text/javascript" charset="UTF-8" src="<s:url value="/js/globalize.js"/>"></script>
-	<script type="text/javascript" charset="UTF-8" src="<s:url value="/js/globalize.culture.it.js"/>"></script>
-	<script type="text/javascript" charset="UTF-8">
-	    Globalize.culture( "it" );
-	</script>
+```html
+<script type="text/javascript" charset="UTF-8" src="<s:url value="/js/globalize.js"/>"></script>
+<script type="text/javascript" charset="UTF-8" src="<s:url value="/js/globalize.culture.it.js"/>"></script>
+<script type="text/javascript" charset="UTF-8">
+	Globalize.culture( "it" );
+</script>
 
-
-    <sj:spinner
-    	name="spinner3"
-    	id="spinner3"
-    	min="0.00"
-    	max="5.00"
-    	step="0.15"
-    	value="2.50"
-    	numberFormat="C"
-    	mouseWheel="true"/>
-
+<sj:spinner
+	name="spinner3"
+	id="spinner3"
+	min="0.00"
+	max="5.00"
+	step="0.15"
+	value="2.50"
+	numberFormat="C"
+	mouseWheel="true"
+/>
+```
 
 ## Attributes 
 
