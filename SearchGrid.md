@@ -2,83 +2,84 @@
 
 ## Enable search icon in your navigator
 
-	<sjg:grid
-		id="mygrid"
-		caption="My searchable Grid"
-		href="%{remoteurl}"
-		pager="true"
-		navigator="true"
-		navigatorSearch="true"
-		...
-	>
+```html
+<sjg:grid
+	id="mygrid"
+	caption="My searchable Grid"
+	href="%{remoteurl}"
+	pager="true"
+	navigator="true"
+	navigatorSearch="true"
+	...
+>
+```
 
-
-## Search Options for Grid Column
+## Search Options for grid column
 
 With the attributes **search** and **searchoptions** in the sjg:gridColumn tag you can specify search options for every column.
 
 ### A [[grid column|GridColumnTag]] only with equals ant not equals search
 
-	<sjg:gridColumn
-		...
-		search="true"
-		searchoptions="{sopt:['eq','ne']}"
-	/>
-
+```html
+<sjg:gridColumn
+	...
+	search="true"
+	searchoptions="{sopt:['eq','ne']}"
+/>
+```
 
 ### A [[grid column|GridColumnTag]] with datepicker in the search dialog
 
-first create a javascript function.
+first create a javascript function
 
-
-	<script type="text/javascript">
-		datePick = function(elem) {
-			$(elem).datepicker();
-			$('#ui-datepicker-div').css("z-index", 2000);
-		}
-	</script>
-
+```javascript
+datePick = function(elem) {
+	$(elem).datepicker();
+	$('#ui-datepicker-div').css("z-index", 2000);
+}
+```
 
 now you can use this function in your search options.
 
+```html
+<sjg:gridColumn
+	...
+	formatter="date"
+	formatoptions="{newformat : 'd.m.Y H:i', srcformat : 'Y-m-d H:i:s'}"
+	width="90"
+	search="true"
+	searchoptions="{sopt:['eq','ne','lt','gt'], dataInit:datePick, attr:{title:'Your Search Date'}}"
+/>
+```
 
-	<sjg:gridColumn
-		...
-		formatter="date"
-		formatoptions="{newformat : 'd.m.Y H:i', srcformat : 'Y-m-d H:i:s'}"
-		width="90"
-		search="true"
-		searchoptions="{sopt:['eq','ne','lt','gt'], dataInit:datePick, attr:{title:'Your Search Date'}}"
-	/>
-
-
-### A Grid Column with Select Box in the search dialog
+### A grid column with select box in the search dialog
 
 Create an action that returns a select box with searchable values.
 
-
-	<%@ taglib prefix="s" uri="/struts-tags"%>
-	<%@ page contentType="text/html; charset=UTF-8" %>
-	<s:select list="mySearchValuesList" theme="simple" emptyOption="true"/>
-
+```html
+<%@ taglib prefix="s" uri="/struts-tags"%>
+<%@ page contentType="text/html; charset=UTF-8" %>
+<s:select list="mySearchValuesList" theme="simple" emptyOption="true"/>
+```
 
 Create a URL to your select box action and use it in your search options.
 
-	<s:url var="selecturl" action="select" />
-	<sjg:gridColumn
-		...
-		search="true"
-		searchtype="select"
-		searchoptions="{sopt:['eq','ne'], dataUrl : '%{selecturl}'}"
-		...
-	/>
+```html
+<s:url var="selecturl" action="select" />
+<sjg:gridColumn
+	...
+	search="true"
+	searchtype="select"
+	searchoptions="{sopt:['eq','ne'], dataUrl : '%{selecturl}'}"
+	...
+/>
+```
 
+## Search properties in your action
 
-## Search Propertys in your Action
+You should add three properties in your Struts2 grid action.
 
-You should add three property's in your Struts2 Grid action.
-
-
+```java
 	// Search Field
 	private String searchField;
 
@@ -101,24 +102,24 @@ You should add three property's in your Struts2 Grid action.
 	public void setSearchOper(String searchOper) {
 		this.searchOper = searchOper;
 	}
+```
 
 
-With this property's you are able to build hibernate criterias or build a custom SQL String. Take a look at the Class **JsonDataProvider** in the Grid Showcase to see how you can build a hibernate criteria.
+With this properties you are able to build hibernate criterias or build a custom SQL string. Take a look at the Class **[[GridDataProvider|https://github.com/struts-community-plugins/struts2-jquery/blob/master/struts2-jquery-showcase/src/main/java/com/jgeppert/struts2/jquery/showcase/grid/GridDataProvider.java]]** in the Grid Showcase to see how you can build a hibernate criteria.
 
 ## Use filterGrid for searching in the Grid
 
 First add an empty div above the grid tag.
 
-	<div id="mygridfilter"></div>
-
+```html
+<div id="mygridfilter"></div>
+```
 
 Now add following script code after your grid tags.
 
 
-	<script type="text/javascript">
-
-	$(document).ready(function () {
-
+```javascript
+$(document).ready(function () {
 	$("#mygridfilter").jqGrid('filterGrid','#mygridid',{
 		autosearch : false,
 		gridNames : true,
@@ -129,31 +130,30 @@ Now add following script code after your grid tags.
 		gridModel : true,
 		buttonclass : 'ui-state-default ui-corner-all'
 	});
-	});
+});
+```
 
-	</script>
 
-
-See jqGrid Wiki for more informations.
+See jqGrid wiki for more informations.
 <http://www.trirand.com/jqgridwiki/doku.php?id=wiki:custom_searching>
 
-## Enable Multi Search for your Grid
+## Enable multi search for your grid
 
 You can enable the multi search in your **navigatorSearchOptions** attribute. 
 
-
-	<sjg:grid
-		id="mygrid"
-		caption="My searchable Grid"
-		href="%{remoteurl}"
-		pager="true"
-		navigator="true"
-		navigatorSearch="true"
-		navigatorSearchOptions="{multipleSearch:true}"
+```html
+<sjg:grid
+	id="mygrid"
+	caption="My searchable Grid"
+	href="%{remoteurl}"
+	pager="true"
+	navigator="true"
+	navigatorSearch="true"
+	navigatorSearchOptions="{multipleSearch:true}"
 	...
-	>
-
+>
+```
 
 ![Struts2 jQuery Grid Plugin - Multi Search](http://www.jgeppert.com/struts2-jquery/jqgrid_multiple_search.jpg)
 
-After sumbiting the search you receive a JSON Object in your Action. How to handle this can you read in this short [[tutorial|http://www.jgeppert.com/2010/06/how-to-parse-a-json-object-when-using-multisearch-for-jqgrid-with-java/]].
+After submit the search you receive a JSON object in your action. How to handle this can you read in this short [[tutorial|http://www.jgeppert.com/2010/06/how-to-parse-a-json-object-when-using-multisearch-for-jqgrid-with-java/]].
