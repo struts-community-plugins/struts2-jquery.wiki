@@ -4,195 +4,193 @@
 
 Create an edit action like this
 
+```java
+public class EditGridEntry extends ActionSupport {
 
-	public class EditGridEntry extends ActionSupport {
+	private String              oper;
+	private String              id;
+	private String              name;
+	private String              country;
+	private String              city;
+	private double              creditLimit;
 
-	  private String              oper;
-	  private String              id;
-	  private String              name;
-	  private String              country;
-	  private String              city;
-	  private double              creditLimit;
+	@Actions({
+		@Action(value = "/edit-grid-entry", results = {
+			@Result(location = "simpleecho.jsp", name = "success"), @Result(location = "simpleecho.jsp", name = "input")
+		})
+	})
+	public String execute() throws Exception {
+		Customer customer;
 
-	  @Actions( {
-	    @Action(value = "/edit-grid-entry", results = {
-		@Result(location = "simpleecho.jsp", name = "success"), @Result(location = "simpleecho.jsp", name = "input")
-	    })
-	  })
-	  public String execute() throws Exception
-	  {
-	    Customer customer;
-	    if (oper.equalsIgnoreCase("add"))
-	    {
-	      log.debug("Add Customer");
-	      customer = new Customer();
-	      customer.setName(name);
-	      customer.setCountry(country);
-	      customer.setCity(city);
-	      customer.setCreditLimit(creditLimit);
+		if (oper.equalsIgnoreCase("add")) {
+			log.debug("Add Customer");
+			customer = new Customer();
+			customer.setName(name);
+			customer.setCountry(country);
+			customer.setCity(city);
+			customer.setCreditLimit(creditLimit);
 
-	      CustomerDAO.save(customer);
-	    }
-	    else if (oper.equalsIgnoreCase("edit"))
-	    {
-	      log.debug("Edit Customer");
+			CustomerDAO.save(customer);
+		} else if (oper.equalsIgnoreCase("edit")) {
+			log.debug("Edit Customer");
 
-	      customer = CustomerDAO.findById(Integer.parseInt(id));
-	      customer.setName(name);
-	      customer.setCountry(country);
-	      customer.setCity(city);
-	      customer.setCreditLimit(creditLimit);
-	      CustomerDAO.update(customer);
-	    }
-	    else if (oper.equalsIgnoreCase("del"))
-	    {
-		customer = CustomerDAO.findById(Integer.parseInt(id));
-		CustomerDAO.delete(customer);
-	      }
-	    }
-	  }
+			customer = CustomerDAO.findById(Integer.parseInt(id));
+			customer.setName(name);
+			customer.setCountry(country);
+			customer.setCity(city);
+			customer.setCreditLimit(creditLimit);
+			CustomerDAO.update(customer);
+		} else if (oper.equalsIgnoreCase("del")) {
+			customer = CustomerDAO.findById(Integer.parseInt(id));
+			CustomerDAO.delete(customer);
+		}
 	}
-
+}
+```
 
 Specify an edit url in your JSP
 
-	<s:url var="editurl" action="edit-grid-entry"/>
-
+```html
+<s:url var="editurl" action="edit-grid-entry"/>
+```
 
 And enable edit by setting following attributes in your JSP
 
-
-	<sjg:grid ... editurl="%{editurl}" ...>
-
+```html
+<sjg:grid ... editurl="%{editurl}" ...>
+```
 
 then define which column should be editable
 
-
-	<sjg:gridColumn ...
-	  editable="true" 
-	  edittype="<type>" 
-	  editoptions="{<options>}"
-	  editrules="{<rules>}"
-	... />
-
+```html
+<sjg:gridColumn ...
+	editable="true" 
+	edittype="<type>" 
+	editoptions="{<options>}"
+	editrules="{<rules>}"
+	... 
+/>
+```
 
 See [[jqGrid Wiki|http://www.trirand.com/jqgridwiki/doku.php?id=wiki:common_rules]] for valid edit types, options and rules
 
-### Example for an Edit Options
+### Example for edit options
 
-	<sjg:gridColumn 
-		name="country" 
-		index="country" 
-		title="Country" 
-		editable="true" 
-		edittype="select" 
-		editoptions="{value:'France:France;USA:USA;Australia:Australia;Norway:Norway;Poland:Poland;Germany:Germany;Spain:Spain'}"
-	/>
-
-
-### Example for an edit rules
-
-    	<sjg:gridColumn 	
-		name="creditLimit" 
-    		index="creditLimit" 
-		title="Credit Limit" 
-		editable="true" 
-		editrules="{
-			number: true, 
-			required: true, 
-			minValue : 100.0, 
-			maxValue : 10000.0
-		}" 
-		formatter="currency" 
-	/>
+```html
+<sjg:gridColumn 
+	name="country" 
+	index="country" 
+	title="Country" 
+	editable="true" 
+	edittype="select" 
+	editoptions="{value:'France:France;USA:USA;Australia:Australia;Norway:Norway;Poland:Poland;Germany:Germany;Spain:Spain'}"
+/>
+```
 
 
-## Inline Edit
+### Example for edit rules
+
+```html
+<sjg:gridColumn 	
+	name="creditLimit" 
+	index="creditLimit" 
+	title="Credit Limit" 
+	editable="true" 
+	editrules="{
+		number: true, 
+		required: true, 
+		minValue : 100.0, 
+		maxValue : 10000.0
+	}" 
+	formatter="currency" 
+/>
+```
+
+## Inline editing
 
 For inline editing set sj:grid attribute editinline to true.
 
-
-	<sjg:grid ...
-		editurl="%{editurl}"
-		editinline="true"
-		... 
-	/>
+```html
+<sjg:grid ...
+	editurl="%{editurl}"
+	editinline="true"
+	... 
+/>
+```
 
 ## Cell Edit
 
-### Create an Edit Action
+### Create an edit action
 
-	public class EditCellEntry extends ActionSupport {
+```java
+public class EditCellEntry extends ActionSupport {
 
-	  private int              id;
-	  private double           creditLimit;
+	private int              id;
+	private double           creditLimit;
 
-	  @Actions( {
-	    @Action(value = "/edit-cell-entry", results = {
-		@Result(location = "simpleecho.jsp", name = "success"), @Result(location = "simpleecho.jsp", name = "input")
-	    })
-	  })
-	  public String execute() throws Exception
-	  {
+	@Actions( {
+		@Action(value = "/edit-cell-entry", results = {
+			@Result(location = "simpleecho.jsp", name = "success"), @Result(location = "simpleecho.jsp", name = "input")
+		})
+	})
+	public String execute() throws Exception {
 
-	    Customer customer = CustomerDAO.findById(id);
-	    if(customer != null)
-	      customer.setCreditLimit(creditLimit);
+		Customer customer = CustomerDAO.findById(id);
+		if(customer != null) {
+			customer.setCreditLimit(creditLimit);
+		}
 
+		CustomerDAO.update(customer);
 
-	    CustomerDAO.update(customer);
-
-	    return SUCCESS;
-	  }
-
-	  public int getId()
-	  {
-	    return id;
-	  }
-
-	  public void setId(int id)
-	  {
-	    this.id = id;
-	  }
-
-	  public double getCreditLimit()
-	  {
-	    return creditLimit;
-	  }
-
-	  public void setCreditLimit(double creditLimit)
-	  {
-	    this.creditLimit = creditLimit;
-	  }
+		return SUCCESS;
 	}
 
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) {
+		this.id = id;
+	}
+
+	public double getCreditLimit() {
+		return creditLimit;
+	}
+
+	public void setCreditLimit(double creditLimit) {
+		this.creditLimit = creditLimit;
+	}
+}
+```
 
 ### Enable Cell Edit in Grid
 
-
-	<s:url var="editcellurl" action="edit-cell-entry"/> 
-	<sjg:grid 
-		...
-		cellEdit="true"
-		cellurl="%{editcellurl}"
-		...
-	>
+```html
+<s:url var="editcellurl" action="edit-cell-entry"/> 
+<sjg:grid 
+	...
+	cellEdit="true"
+	cellurl="%{editcellurl}"
+	...
+>
+```
 
 
 ### Set columns editable
 
-
-    	<sjg:gridColumn 	
-		name="creditLimit" 
-		index="creditLimit" 
-		title="Credit Limit" 
-		editable="true" 
-		editrules="{
-			number: true, 
-			required: true, 
-			minValue : 100.0, 
-			maxValue : 10000.0
-		}" 
-		formatter="currency" 
-		sortable="true"
-	/>
+```html
+<sjg:gridColumn 	
+	name="creditLimit" 
+	index="creditLimit" 
+	title="Credit Limit" 
+	editable="true" 
+	editrules="{
+		number: true, 
+		required: true, 
+		minValue : 100.0, 
+		maxValue : 10000.0
+	}" 
+	formatter="currency" 
+	sortable="true"
+/>
+```
