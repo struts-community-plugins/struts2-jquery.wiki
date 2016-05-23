@@ -23,7 +23,7 @@ The code without Struts2 jQuery Plugin:
 	{
 	 $("#indicator").show();
 	 $("#result").load("<s:property value="ajax"/>", { }, function(){
-		 $("#indicator"").hide();
+		 $("#indicator").hide();
 		 $("#result").effect("highlight", {}, 2000);
 	 });
 	});
