@@ -26,67 +26,90 @@ To use this feature you need to copy the struts2-jquery-richtext-plugin.jar into
 
 ### A simple Richtext Editor with default values
 
+```html
+<%@ taglib prefix="sjr" uri="/struts-jquery-richtext-tags"%>
+			<sjr:ckeditor
+					id="richtextEditor"
+					name="echo"
+					rows="10"
+					cols="80"
+					width="730"
+					height="250"
+					value="Cras dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aenean lacinia mauris vel est. Suspendisse eu nisl. Nullam ut libero. Integer dignissim consequat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos."
+					/>
 
-	<%@ taglib prefix="sjr" uri="/struts-jquery-richtext-tags"%>
-	<sjr:ckeditor 
-		id="richtextEditor" 
-		name="echo" 
-		rows="10" 
-		cols="80" 
-		width="800"
-		value="Cras dictum. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia Curae; Aenean lacinia mauris vel est. Suspendisse eu nisl. Nullam ut libero. Integer dignissim consequat lectus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos."
-	/>
-
+```
 
 
 ### Richtext Editor with custome config file to define a custome toolbar and french local
 
-	<%@ taglib prefix="sjr" uri="/struts-jquery-richtext-tags"%>
-	<sjr:ckeditor 
-		label="Your Text"
-		href="%{remoteurl}" 
-		id="richtextCustomeEditor" 
-		name="echo" 
-		rows="10" 
-		cols="80" 
-		loadingText="Loading content of textarea ..."
-		width="600"
-		toolbar="MyToolbar"
-		skin="v2"
-		editorLocal="fr"
-		customConfig="%{contextPath}/js/ckeditor.config.js"
+```html
+<%@ taglib prefix="sjr" uri="/struts-jquery-richtext-tags"%>
+<s:url var="remoteurl" action="ajax1"/>
+<s:set var="contextPath" value="#request.get('javax.servlet.forward.context_path')"/>
+<s:form id="formRichtextCustom" action="simpleecho" theme="xhtml">
+	<s:hidden name="escape" value="false"/>
+	<sjr:ckeditor
+			label="Your Text"
+			href="%{remoteurl}"
+			id="richtextCustomEditor"
+			name="echo"
+			rows="10"
+			cols="80"
+			loadingText="Loading content of textarea ..."
+			width="600"
+			toolbar="MyToolbar"
+			skin="kama"
+			editorLocal="fr"
+			customConfig="%{contextPath}/js/ckeditor.config.js"
+			/>
+	<sj:submit
+			targets="result"
+			value="AJAX Submit"
+			indicator="indicator"
+			button="true"
+			/>
+	<img id="indicator"
+	     src="images/indicator.gif"
+	     alt="Loading..."
+	     style="display:none"/>
+</s:form>
 
+```
 
 ### Custom config file
 
 The custom config file defines the toolbar *MyToolbar* 
 
+```javascript
+CKEDITOR.editorConfig = function (config) {
 
-	CKEDITOR.editorConfig = function( config )
-	{
-	  config.toolbar = 'MyToolbar';
+    config.plugins = 'dialogui,dialog,about,a11yhelp,basicstyles,blockquote,clipboard,panel,floatpanel,menu,contextmenu,resize,button,toolbar,elementspath,list,indent,enterkey,entities,popup,filebrowser,floatingspace,listblock,richcombo,format,htmlwriter,horizontalrule,wysiwygarea,image,fakeobjects,link,magicline,maximize,pastetext,pastefromword,removeformat,sourcearea,specialchar,menubutton,scayt,stylescombo,tab,table,tabletools,undo,wsc';
+    config.extraPlugins = 'onchange';
 
-	  config.toolbar_MyToolbar =
-	  [
-	      ['NewPage','Preview'],
-	      ['Cut','Copy','Paste','PasteText','PasteFromWord','-','Scayt'],
-	      ['Undo','Redo','-','Find','Replace','-','SelectAll','RemoveFormat'],
-	      ['Image','Flash','Table','HorizontalRule','Smiley','SpecialChar','PageBreak'],
-	      '/',
-	      ['Styles','Format'],
-	      ['Bold','Italic','Strike'],
-	      ['NumberedList','BulletedList','-','Outdent','Indent','Blockquote'],
-	      ['Link','Unlink','Anchor']
-	  ];
+    config.toolbar = 'MyToolbar';
 
-	};
+    config.toolbar_MyToolbar =
+        [
+            ['NewPage', 'Preview'],
+            ['Cut', 'Copy', 'Paste', 'PasteText', 'PasteFromWord', '-', 'Scayt'],
+            ['Undo', 'Redo', '-', 'Find', 'Replace', '-', 'Image', 'Table', 'HorizontalRule', 'Smiley', 'SpecialChar', 'PageBreak'],
+            '/',
+            ['Styles', 'Format'],
+            ['Bold', 'Italic', 'Strike'],
+            ['NumberedList', 'BulletedList', '-', 'Outdent', 'Indent', 'Blockquote'],
+            ['Link', 'Unlink', 'Anchor']
+        ];
 
+};
+```
 
 ### Enable File Upload Support
 
 Set **upload="true"** in your ckEditor instance:
 
-
+```html
+<%@ taglib prefix="sjr" uri="/struts-jquery-richtext-tags"%>
 	<sjr:ckeditor 
 		id="richtextEditor" 
 		name="echo" 
@@ -96,15 +119,16 @@ Set **upload="true"** in your ckEditor instance:
 		uploads="true"
 		value="My Text!"
 	/>
-
+```
 
 Configure Uploads in your struts.xml :
 
 
+```xml
 	<constant name="struts.ckeditor.allowUploads" value="true" /> <!-- default is false -->
 	<constant name="struts.ckeditor.allowedFileExtensions" value="jpg,jpeg,png" />
 	<constant name="sstruts.ckeditor.uploadFolder" value="/imageUploads" />
-
+```
 
 Customize Error Messages :
 
