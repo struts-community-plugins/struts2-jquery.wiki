@@ -27,215 +27,296 @@ or add it to your maven dependencies.
 
 ### A simple static tree component
 
-
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
-	<sjt:tree id="treeStatic" jstreetheme="default" openAllOnLoad="true">
-		<sjt:treeItem title="Struts2">
-	    		<sjt:treeItem title="General">
-		    		<sjt:treeItem title="Struts2" href="http://struts.apache.org/2.x/index.html"/>
-		    		<sjt:treeItem title="Struts2 @ Facebook" href="http://www.facebook.com/pages/Struts2-Users/103890046351798"/>
-			</sjt:treeItem>
-	    		<sjt:treeItem title="Plugins">
-		    		<sjt:treeItem title="Struts2 Plugins" href="https://cwiki.apache.org/S2PLUGINS/home.html"/>
-		    		<sjt:treeItem title="Struts2 jQuery Plugin" href="http://code.google.com/p/struts2-jquery/"/>
-		    		<sjt:treeItem title="Struts2 Full Hibernate Plugin" href="http://code.google.com/p/full-hibernate-plugin-for-struts2/"/>
-			</sjt:treeItem>
-	    		<sjt:treeItem title="Blogs">
-		    		<sjt:treeItem title="Struts2 jQuery News" href="http://www.jgeppert.com/category/java/struts2-jquery/"/>
-			</sjt:treeItem>
-	    		<sjt:treeItem title="AJAX Links">
-					<s:url id="ajax1" value="/ajax1.action"/>
-		    		<sjt:treeItem title="Ajax 1" href="%{ajax1}" targets="result"/>
-					<s:url id="ajax2" value="/ajax2.action"/>
-		    		<sjt:treeItem title="Ajax 2" href="%{ajax2}" targets="result" effect="highlight" effectDuration="2500"/>
-					<s:url id="ajax3" value="/ajax3.action"/>
-		    		<sjt:treeItem title="Ajax 3" href="%{ajax3}" targets="result" onBeforeTopics="beforeLink" onCompleteTopics="completeLink"/>
-					<s:url id="ajax4" value="/ajax4.action"/>
-		    		<sjt:treeItem title="Ajax 4" href="%{ajax4}" targets="result" effect="bounce" effectDuration="1000"/>
-			</sjt:treeItem>
+```html
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
+<sjt:tree id="treeStatic" jstreetheme="default" openAllOnLoad="true">
+	<sjt:treeItem title="Struts2">
+		<sjt:treeItem title="General">
+			<sjt:treeItem title="Struts2" href="http://struts.apache.org"/>
+			<sjt:treeItem title="Struts2 @ Facebook" href="https://www.facebook.com/apachestruts"/>
+			<sjt:treeItem title="Struts2 @ Twitter" href="https://twitter.com/TheApacheStruts"/>
 		</sjt:treeItem>
-	</sjt:tree>
+		<sjt:treeItem title="Plugins">
+			<sjt:treeItem title="Struts2 Plugins" href="https://cwiki.apache.org/S2PLUGINS/home.html"/>
+			<sjt:treeItem title="Struts2 jQuery Plugin" href="https://github.com/struts-community-plugins/struts2-jquery/"/>
+			<sjt:treeItem title="Struts2 Bootstrap Plugin" href="https://github.com/struts-community-plugins/struts2-bootstrap/"/>
+		</sjt:treeItem>
+		<sjt:treeItem title="Blogs">
+			<sjt:treeItem title="Struts2 jQuery News" href="http://www.jgeppert.com"/>
+		</sjt:treeItem>
+		<sjt:treeItem title="AJAX Links">
+			<s:url var="ajax1" value="/ajax1.action"/>
+			<sjt:treeItem title="Ajax 1" href="%{ajax1}" targets="result"/>
+			<s:url var="ajax2" value="/ajax2.action"/>
+			<sjt:treeItem title="Ajax 2" href="%{ajax2}" targets="result" effect="highlight" effectDuration="2500"/>
+			<s:url var="ajax3" value="/ajax3.action"/>
+			<sjt:treeItem title="Ajax 3" href="%{ajax3}" targets="result" onBeforeTopics="beforeLink"
+			              onCompleteTopics="completeLink"/>
+			<s:url var="ajax4" value="/ajax4.action"/>
+			<sjt:treeItem title="Ajax 4" href="%{ajax4}" targets="result" effect="bounce" effectDuration="1000"/>
+		</sjt:treeItem>
+	</sjt:treeItem>
+</sjt:tree>
 
-	<strong>Result Div :</strong>
-	<div id="result" class="result ui-widget-content ui-corner-all">Click on the AJAX links above.</div>
+<strong>Result div:</strong>
 
+<div id="result" class="result ui-widget-content ui-corner-all">Click on the AJAX links above.</div>
+```
 
 
 ### Dynamic tree with AJAX links and contextmenu
 
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
-	<s:url id="echo" value="/echo.action"/>
-	<sjt:tree 
-		id="treeDynamicAjax" 
-		jstreetheme="apple"
+```html
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
+<s:url var="echo" value="/echo.action"/>
+<sjt:tree
+		id="treeDynamicAjax"
+        jstreetheme="default-dark"
 		rootNode="nodes"
-		childCollectionProperty="children"
-		nodeTitleProperty="title"
+		childCollectionProperty="childrens"
+		nodeTitleProperty="text"
 		nodeIdProperty="id"
 		nodeHref="%{echo}"
 		nodeHrefParamName="echo"
 		nodeTargets="result2"
 		contextmenu="{
-			items: { 
-				'create' : false,
-				'rename' : false,
-				'ccp' : false,
-				'remove' : { 
-					'label': 'Delete this Node', 
-					'action':  function (obj) { this.remove(obj); deleteTreeNode('%{echo}', obj); }
-				} 
-			} 
-		}"
-	/>
+    			items: { 
+    				'create' : false,
+    				'rename' : false,
+    				'ccp' : false,
+    				'remove' : { 
+    					'label': 'Delete this Node', 
+    					'action':  function (obj) {
+    					    var ref = $('#treeDynamicAjax').jstree(true),
+							    sel = ref.get_selected();
+							if(!sel.length) { return false; }
+							deleteTreeNode('%{echo}', sel);
+							ref.delete_node(sel);
+						}
+    				} 
+    			} 
+    		}"
+		/>
 
-	<strong>Result Div :</strong>
-	<div id="result2" class="result ui-widget-content ui-corner-all">Click on the AJAX Links above.</div>
+<strong>Result div:</strong>
 
-
-
-### Dynamic tree in form with checkboxes==
-
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
-	<s:form id="treeForm" action="echo" theme="simple">
-	    	<sjt:tree 
-	    		name="echo"
-	    		id="treeDynamicCheckboxes" 
-	    		jstreetheme="apple"
-	    		rootNode="nodes"
-	    		childCollectionProperty="children"
-	    		nodeTitleProperty="title"
-	    		nodeIdProperty="id"
-	    		openAllOnLoad="true" 
-	    		checkbox="true"
-	    		checkboxCheckAllTopics="checkAllNodesTopic"
-	    		checkboxUncheckAllTopics="uncheckAllNodesTopic"
-	    		checkboxShowTopics="showCheckboxesTopic"
-	    		checkboxHideTopics="hideCheckboxesTopic"
-	    		onClickTopics="treeClicked" 
-	    	/>
-	    	<sj:submit formIds="treeForm" targets="result3" button="true" />
-	    	<sj:submit onClickTopics="checkAllNodesTopic" value="Check all Nodes" button="true" />
-	    	<sj:submit onClickTopics="uncheckAllNodesTopic" value="Uncheck all Nodes" button="true" />
-	    	<sj:submit onClickTopics="showCheckboxesTopic" value="Show Checkboxes" button="true" />
-	    	<sj:submit onClickTopics="hideCheckboxesTopic" value="Hide Checkboxes" button="true" />
-	</s:form>
-  	<strong>Result Div :</strong>
-  	<div id="result3" class="result ui-widget-content ui-corner-all">Click on the AJAX Submit above.</div>
+<div id="result2" class="result ui-widget-content ui-corner-all">Click on the AJAX links above.</div>
+```
 
 
+### Dynamic tree in form with checkboxes
+
+```html
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
+<s:form id="treeForm" action="echo" theme="simple">
+	<sjt:tree
+			name="echo"
+			id="treeDynamicCheckboxes"
+			rootNode="nodes"
+			childCollectionProperty="childrens"
+			nodeTitleProperty="text"
+			nodeIdProperty="id"
+			openAllOnLoad="true"
+			checkbox="true"
+			checkboxToogleAllTopics="toogleAllNodesTopic"
+			checkboxShowTopics="showCheckboxesTopic"
+			checkboxHideTopics="hideCheckboxesTopic"
+            checkboxCheckAllTopics="checkAllCheckboxesTopic"
+            checkboxUncheckAllTopics="uncheckAllCheckboxesTopic"
+			onClickTopics="treeClicked"
+            showThemeDots="false"
+            showThemeIcons="false"
+			/>
+    <div>
+        <sj:submit formIds="treeForm" targets="result3" button="true"/>
+        <sj:submit onClickTopics="toogleAllNodesTopic" value="Toogle all Nodes" button="true"/>
+        <sj:submit onClickTopics="showCheckboxesTopic" value="Show Checkboxes" button="true"/>
+        <sj:submit onClickTopics="hideCheckboxesTopic" value="Hide Checkboxes" button="true"/>
+        <sj:submit onClickTopics="checkAllCheckboxesTopic" value="Check all" button="true"/>
+        <sj:submit onClickTopics="uncheckAllCheckboxesTopic" value="Uncheck all" button="true"/>
+    </div>
+</s:form>
+<strong>Result Div :</strong>
+
+<div id="result3" class="result ui-widget-content ui-corner-all">Click on the AJAX submit buttons above.</div>
+```
 
 ### Tree with types
 
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
-	<s:set id="contextPath"  value="#request.get('javax.servlet.forward.context_path')" />
-    	<sjt:tree 
-    		id="treeTypes" 
-    		jstreetheme="default" 
-    		openAllOnLoad="true" 
-    		types="{
-					'valid_children' : [ 'root' ],
-					'types' : {
-						'root' : {
-							'icon' : { 
-								'image' : '%{contextPath}/images/root.png' 
-							},
-							'valid_children' : [ 'folder', 'file' ]
-						},
-						'folder' : {
-							'icon' : { 
-								'image' : '%{contextPath}/images/folder.png' 
-							},
-							'valid_children' : [ 'folder', 'file' ]
-						},
-						'file' : {
-							'icon' : { 
-								'image' : '%{contextPath}/images/file.png' 
-							},
-							'valid_children' : [ 'none' ]
-						}
-				}
+```html
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
+<s:set var="contextPath" value="#request.get('javax.servlet.forward.context_path')"/>
+<sjt:tree
+		id="treeTypes"
+		jstreetheme="default"
+		openAllOnLoad="true"
+		types="{
+            'root' : {
+                'max_children' : 1,
+                'max_depth' : 4,
+                'icon' : '%{contextPath}/images/root.png',
+                'valid_children' : [ 'folder', 'file' ]
+            },
+            'folder' : {
+                'icon' : '%{contextPath}/images/folder.png',
+                'valid_children' : [ 'folder', 'file' ]
+            },
+            'file' : {
+                'icon' : '%{contextPath}/images/file.png',
+                'valid_children' : [ ]
+            }
 		}">
-    		<sjt:treeItem title="Root" type="root">
-	    		<sjt:treeItem title="Folder One"  type="folder">
-		    		<sjt:treeItem title="File One" type="file"/>
-		    		<sjt:treeItem title="File Two" type="file"/>
-    			</sjt:treeItem>
-	    		<sjt:treeItem title="Folder Two"  type="folder">
-		    		<sjt:treeItem title="Folder Three"  type="folder">
-			    		<sjt:treeItem title="File Four" type="file"/>
-	    			</sjt:treeItem>
-		    		<sjt:treeItem title="File Three" type="file"/>
-    			</sjt:treeItem>
-   			</sjt:treeItem>
-    	</sjt:tree>
+	<sjt:treeItem title="Root" type="root">
+		<sjt:treeItem title="Folder One" type="folder">
+			<sjt:treeItem title="File One" type="file"/>
+			<sjt:treeItem title="File Two" type="file"/>
+		</sjt:treeItem>
+		<sjt:treeItem title="Folder Two" type="folder">
+			<sjt:treeItem title="Folder Three" type="folder">
+				<sjt:treeItem title="File Four" type="file"/>
+			</sjt:treeItem>
+			<sjt:treeItem title="File Three" type="file"/>
+		</sjt:treeItem>
+	</sjt:treeItem>
+</sjt:tree>
+```
 
+### Tree with search plugin
 
-### A tree component with a JSON aata source
+```html
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
+<s:set var="contextPath" value="#request.get('javax.servlet.forward.context_path')"/>
+<sjt:tree
+		id="treeTypes"
+		jstreetheme="default"
+		openAllOnLoad="true"
+		types="{
+            'root' : {
+                'max_children' : 1,
+                'max_depth' : 4,
+                'icon' : '%{contextPath}/images/root.png',
+                'valid_children' : [ 'folder', 'file' ]
+            },
+            'folder' : {
+                'icon' : '%{contextPath}/images/folder.png',
+                'valid_children' : [ 'folder', 'file' ]
+            },
+            'file' : {
+                'icon' : '%{contextPath}/images/file.png',
+                'valid_children' : [ ]
+            }
+		}">
+	<sjt:treeItem title="Root" type="root">
+		<sjt:treeItem title="Folder One" type="folder">
+			<sjt:treeItem title="File One" type="file"/>
+			<sjt:treeItem title="File Two" type="file"/>
+		</sjt:treeItem>
+		<sjt:treeItem title="Folder Two" type="folder">
+			<sjt:treeItem title="Folder Three" type="folder">
+				<sjt:treeItem title="File Four" type="file"/>
+			</sjt:treeItem>
+			<sjt:treeItem title="File Three" type="file"/>
+		</sjt:treeItem>
+	</sjt:treeItem>
+</sjt:tree>
+```
+
+### A tree component with a JSON data source
 
 #### JSP Code
 
-	<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
-	<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
-    	<s:url var="treeDataUrl" action="json-tree-data"/>
-    	<sjt:tree 
-    		id="jsonTree" 
-    		href="%{treeDataUrl}"
-    		onClickTopics="treeClicked" 
-    	/>
-
+```html
+<%@ taglib prefix="sj" uri="/struts-jquery-tags"%>
+<%@ taglib prefix="sjt" uri="/struts-jquery-tree-tags"%>
+<s:url var="treeDataUrl" action="json-tree-data" namespace="/tree"/>
+<s:url var="echo" value="/echo.action"/>
+<sjt:tree
+		id="jsonTree"
+		href="%{treeDataUrl}"
+		nodeHref="%{echo}"
+		nodeHrefParamName="echo"
+		nodeTargets="result"
+		onClickTopics="treeClicked"
+/>
+<div id="result" class="result ui-widget-content ui-corner-all">Click on the AJAX links above.</div>
+```
 
 #### Struts2 Java Action Code
 
-	@ParentPackage(value = "showcase")
-	public class JsonTreeData extends ActionSupport {
+```java
+@Actions({@Action(value = "/json-tree-data", results = {@Result(name = "success", type = "json", params = {
+        "root", "nodes"})})})
+public class JsonTreeData extends ActionSupport implements ServletContextAware {
 
-		private static final long serialVersionUID = -2886756982077980790L;
-		private List<TreeNode> nodes = new ArrayList<TreeNode>();
-		private String id = "";
+    private static final long serialVersionUID = -2886756982077980790L;
+    private List<TreeNode> nodes = new ArrayList<TreeNode>();
+    private String id = "";
+    private ServletContext servletContext;
 
-		@Actions( { @Action(value = "/json-tree-data", results = { @Result(name = "success", type = "json", params = {
-				"root", "nodes" }) }) })
-		public String execute() {
+    public String execute() {
 
-			TreeNode nodeA = new TreeNode();
-			nodeA.setId("A" + id);
-			nodeA.setTitle("Node A" + id);
-			nodeA.setState(TreeNode.NODE_STATE_CLOSED);
+        TreeNode nodeA = new TreeNode();
+        nodeA.setId("A" + id);
+        nodeA.getState().setOpened(false);
+        nodeA.setHasChildren(true);
+        nodeA.setText("Node A" + id);
+        nodeA.setIcon(servletContext.getContextPath() + "/images/root.png");
 
-			TreeNode nodeB = new TreeNode();
-			nodeB.setId("B" + id);
-			nodeB.setState(TreeNode.NODE_STATE_CLOSED);
-			nodeB.setTitle("Node B" + id);
+        TreeNode nodeB = new TreeNode();
+        nodeB.setId("B" + id);
+        nodeB.getState().setOpened(true);
+        nodeB.setIcon(servletContext.getContextPath() + "/images/folder.png");
+        nodeB.setText("Node B" + id);
 
-			TreeNode nodeC = new TreeNode();
-			nodeC.setId("C" + id);
-			nodeC.setState(TreeNode.NODE_STATE_CLOSED);
-			nodeC.setTitle("Node C" + id);
+        TreeNode nodeB1 = new TreeNode();
+        nodeB1.setId("B1" + id);
+        nodeB1.setIcon(servletContext.getContextPath() + "/images/file.png");
+        nodeB1.setText("Node B1" + id);
+        nodeB.getChildrens().add(nodeB1);
 
-			nodes.add(nodeA);
-			nodes.add(nodeB);
-			nodes.add(nodeC);
+        TreeNode nodeB2 = new TreeNode();
+        nodeB2.setId("B2" + id);
+        nodeB2.getState().setDisabled(true);
+        nodeB2.setIcon(servletContext.getContextPath() + "/images/file.png");
+        nodeB2.setText("Node B2" + id);
+        nodeB.getChildrens().add(nodeB2);
 
-			return SUCCESS;
-		}
+        TreeNode nodeC = new TreeNode();
+        nodeC.setId("C" + id);
+        nodeC.setText("Node C" + id);
+        nodeC.setIcon(servletContext.getContextPath() + "/images/folder.png");
+        nodeC.setHasChildren(true);
 
-		public String getJSON() {
-			return execute();
-		}
+        nodes.add(nodeA);
+        nodes.add(nodeB);
+        nodes.add(nodeC);
 
-		public List<TreeNode> getNodes() {
-			return nodes;
-		}
+        return SUCCESS;
+    }
 
-		public void setId(String id) {
-			this.id = id;
-		}
-	}
+    public String getJSON() {
+        return execute();
+    }
 
+    public List<TreeNode> getNodes() {
+        return nodes;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public void setServletContext(ServletContext servletContext) {
+        this.servletContext = servletContext;
+    }
+}
+
+```
 
 ## Attributes
 
