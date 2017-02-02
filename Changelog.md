@@ -1,9 +1,17 @@
 ## 4.0.2
-
-Can someone please update this.
+#### Github Issue list
+[Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A4.0.2)
+#### fixes
+* fixed bugs originating from JQuery upgrade: different order of loading javascripts
+* [issue 89](https://github.com/struts-community-plugins/struts2-jquery/issues/89): Errors when trying to load dialogs/sliders
+* [issue 94](https://github.com/struts-community-plugins/struts2-jquery/issues/94): javascript errors after upgrade to version `4.0.1`
 
 ## 4.0.1
-
+#### Github Issue list
+[Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A4.0.2)
+#### changes
+Can someone please update this.
+#### fixes
 Can someone please update this.
 
 ## 4.0.0
