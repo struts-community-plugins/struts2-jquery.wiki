@@ -11,8 +11,14 @@
 [Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A4.0.2)
 #### changes
 Can someone please update this.
+* [PR 54](https://github.com/struts-community-plugins/struts2-jquery/pull/54) added struts2-datatables-plugin
+* [PR 49](https://github.com/struts-community-plugins/struts2-jquery/pull/49) add support for other plugins provided by jstree (search, sort, massload, ... ) via a new plugins attribute
+* [PR 49](https://github.com/struts-community-plugins/struts2-jquery/pull/49) add support for JsTree 3 theme "Variant" and "Responsive"
 #### fixes
 Can someone please update this.
+
+* [issue 81](https://github.com/struts-community-plugins/struts2-jquery/issues/81) Fix tinyMCE reloading issue when used in AJAX div
+* [PR 48](https://github.com/struts-community-plugins/struts2-jquery/pull/48) Fix various issues due to Struts 2.5 migration
 
 ## 4.0.0
 
