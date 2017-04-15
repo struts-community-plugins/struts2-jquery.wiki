@@ -9,7 +9,7 @@
 ## 4.0.1
 
 * Add compatibility to Struts 2.5.x branch
-* Now based on jQuery 2.2.4. (Older Internet Explorer (IE 6/7/8) versions are not longer supported anymore)
+* Now based on jQuery 2.2.4. (Older Internet Explorer (IE 6/7/8) versions are no longer supported)
 * Switch to latest jsTree version 3.x branch (with some breaking changes)
 * Switch to latest CKEditor 4.x version (with some breaking changes)
 
