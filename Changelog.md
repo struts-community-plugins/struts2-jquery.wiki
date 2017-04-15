@@ -7,8 +7,14 @@
 * [issue 94](https://github.com/struts-community-plugins/struts2-jquery/issues/94): javascript errors after upgrade to version `4.0.1`
 
 ## 4.0.1
+
+* Add compatibility to Struts 2.5.x branch
+* Now based on jQuery 2.2.4. (Older Internet Explorer (IE 6/7/8) versions are not longer supported anymore)
+* Switch to latest jsTree version 3.x branch (with some breaking changes)
+* Switch to latest CKEditor 4.x version (with some breaking changes)
+
 #### Github Issue list
-[Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A4.0.2)
+[Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A4.0.1)
 #### changes
 Can someone please update this.
 * [PR 54](https://github.com/struts-community-plugins/struts2-jquery/pull/54) added struts2-datatables-plugin
@@ -19,10 +25,6 @@ Can someone please update this.
 
 * [issue 81](https://github.com/struts-community-plugins/struts2-jquery/issues/81) Fix tinyMCE reloading issue when used in AJAX div
 * [PR 48](https://github.com/struts-community-plugins/struts2-jquery/pull/48) Fix various issues due to Struts 2.5 migration
-
-## 4.0.0
-
-Can someone please update this.
 
 ## 3.7.1
 
