@@ -28,6 +28,7 @@
       * [[Edit a Grid|EditGrid]]
       * [[Format a Grid|FormatGrid]]
       * [[Extra Navigator Buttons|NavigatorButtons]]
+    * [[DataTables|DataTablesTag]]
     * [[Tree|TreeTag]]
       * [[Tree Item|TreeItemTag]]
     * [[Button|Button]]
