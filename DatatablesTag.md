@@ -17,4 +17,13 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 **This plugin is quite recent, so it is subject to enhancements, API changes,
 ... Feel free to open a [ticket](https://github.com/struts-community-plugins/struts2-jquery/issues/new) to give your opinion on what could be improved/fixed.**
 
+## Features
 
+* Supports client and server side processing
+* Supports AJAX and DOM datasources.
+* Supports HTML5 attribute configuration
+* Supports internationalization
+* Supports Datatables themes. Default theme, jquery ui and bootstrap are embedded within this plugin.
+* Native JS events binded to topics.
+* Supports DataTables JS callbacks.
+* Officials open source plugins are embedded : select, buttons,responsive,...
