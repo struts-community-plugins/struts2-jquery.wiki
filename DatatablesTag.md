@@ -4,9 +4,9 @@ A tag that renders a DataTables powered html table. This tag is based on the [[D
 
 For custom locals use the [[head tag|HeadTag]].
 
-NOTE : this plugin come with json translation files embedded within the jar. Although they come from DataTables official site, some of these translations are incomplete. More info [there](https://datatables.net/manual/i18n).
+NOTE : this plugin comes with json translation files embedded within the jar. Although they come from DataTables official site, some of these translations are incomplete. More info [there](https://datatables.net/manual/i18n).
 
-Basically, this tag binds his attributes to DataTables initialization parameters. So it's highly recommended to have a look to Datatables official [manual](https://datatables.net/manual/index), [examples](https://datatables.net/examples/index) and [reference](https://datatables.net/reference/index) in order to understand how this library works.
+Basically, this tag binds it's attributes to DataTables initialization parameters. So it's highly recommended to have a look to Datatables official [manual](https://datatables.net/manual/index), [examples](https://datatables.net/examples/index) and [reference](https://datatables.net/reference/index) in order to understand how this library works.
 
 This plugins also binds DataTables native JavaScript events to Struts 2 JQuery Plugin's topic system.
 
