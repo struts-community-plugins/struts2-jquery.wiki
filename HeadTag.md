@@ -19,7 +19,7 @@ The **head** tag renders required JavaScript code to configure jQuery and is req
 ```
 
 ## Head tag for AJAX calls, Effects and Widgets with Default Indicator
-The **locale** attribute configures jQuery locale for datepicker. Default is **en** you can use all locales that are bundled with jQuery. e.g. "de, "fr", "ja", ...
+The **locale** attribute configures jQuery locale for datepicker, jqGrid and DataTables tags. Default is **en** you can use all locales that are bundled with jQuery. e.g. "de, "fr", "ja", ...
 
 The default indicator is visible at every ajax request.
 
