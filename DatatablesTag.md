@@ -29,127 +29,17 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 * Officials open source plugins are embedded : select, buttons,responsive,...
 
 ## Attributes
+### Configuration attributes
+
 <table width="100%">
-	<tr>
-		<th align="left" valign="top"><h4>Name</h4></th>
-		<th align="left" valign="top"><h4>Required</h4></th>
-		<th align="left" valign="top"><h4>Default</h4></th>
-		<th align="left" valign="top"><h4>Evaluated</h4></th>
-		<th align="left" valign="top"><h4>Type</h4></th>
-		<th align="left" valign="top"><h4>Description</h4></th>
-	</tr>
-		<tr>
-			<td align="left" valign="top">datatablesTheme</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">"default"</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">the theme for DataTables.</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">autoWidth</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">Enable/disable automatic column width calculation.</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">deferRender</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">Defers initial rendering for additional speed up of initialisation</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">info</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">enable/disable information display</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">lengthChange</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">enable/disable paging length select</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">ordering</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">enable/disable ordering</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">paging</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">enable/disable paging</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">processing</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">enable/disable processing message</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">scrollX</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">controls horizontal scrolling, can be true (auto), or any CSS unit, or any Number</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">scrollY</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">controls vertical scrolling, can be true (auto), or any CSS unit, or any Number</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">searching</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">enable/disable searching</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">serverSide</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">Enable/disable server side processing of searching, paginating,ordering,...</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">stateSave</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">Enable/disable state saving feature.</td>
-		</tr>
-		<tr>
-			<td align="left" valign="top">data</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Use of a JS array as dataSource for the table</td>
-		</tr>
+	        <tr>
+		   <th align="left" valign="top"><h4>Name</h4></th>
+		   <th align="left" valign="top"><h4>Required</h4></th>
+		   <th align="left" valign="top"><h4>Default</h4></th>
+		   <th align="left" valign="top"><h4>Evaluated</h4></th>
+		   <th align="left" valign="top"><h4>Type</h4></th>
+		   <th align="left" valign="top"><h4>Description</h4></th>
+	        </tr>
                 <tr>
 			<td align="left" valign="top">ajax</td>
 			<td align="left" valign="top">false</td>
@@ -157,6 +47,41 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
 			<td align="left" valign="top">Configuration of an AJAX Datasource for the Table. Expect a string (url), oan object(jQuery ajax like config object), or a custom function. See datatables reference for more infos</td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">autoFill</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">AutoFill plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">autoWidth</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">Enable/disable automatic column width calculation.</td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">buttons</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Buttons plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">colReorder</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">ColReorder plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
 		</tr>
                 <tr>
 			<td align="left" valign="top">columns</td>
@@ -175,12 +100,45 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">Other way of configuring columns. Expect a JS array, as specified by datatables manual.</td>
 		</tr>
                 <tr>
+			<td align="left" valign="top">createdRow</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Callback for whenever as TR element is created for the table's body.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">data</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Use of a JS array as dataSource for the table</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">datatablesTheme</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">"default"</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">the theme for DataTables.</td>
+		</tr>
+                <tr>
 			<td align="left" valign="top">deferLoading</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top"></td>
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
 			<td align="left" valign="top">When server side processing is enabled, and initial data is already in the DOM content of the table, if this option is setted with the full dataset size, datatables will defer requesting the server until needed.</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">deferRender</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">Defers initial rendering for additional speed up of initialisation</td>
 		</tr>
                 <tr>
 			<td align="left" valign="top">displayStart</td>
@@ -199,6 +157,49 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">DataTables dom configuration. See DataTables offical reference.</td>
 		</tr>
                 <tr>
+			<td align="left" valign="top">fixedColumns</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Fixed plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">fixedHeader</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">FixedHeader plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
+		</tr>     		
+		<tr>
+			<td align="left" valign="top">info</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">enable/disable information display</td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">keys</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">KeyTable plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
+		</tr>       
+		<tr>
+			<td align="left" valign="top">lengthChange</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">enable/disable paging length select</td>
+		</tr>
+                <tr>
 			<td align="left" valign="top">lengthMenu</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top">[10,25,50,100]</td>
@@ -206,21 +207,13 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">String</td>
 			<td align="left" valign="top">Specify the entries in the drop down select for pagination.Expect a 1D array containing integer values of page length or a 2D array with first index being the page lengths and second index being the dispalyed options.</td>
 		</tr>
-                <tr>
-			<td align="left" valign="top">pageLength</td>
+		<tr>
+			<td align="left" valign="top">ordering</td>
 			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">10</td>
 			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">Number</td>
-			<td align="left" valign="top">change the initial page length.</td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">pagingType</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">"simple_numbers"</td>
 			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Pagination buttons display options.Expects a string whin can be 'numbers': page buttons number only, 'simple': previous and next buttons only, 'simple_numbers' : previous, next plus page numbers, 'full' : first previous next and last buttons, 'full_numbers' : full + numbers.</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">enable/disable ordering</td>
 		</tr>
                 <tr>
 			<td align="left" valign="top">order</td>
@@ -264,6 +257,38 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">Boolean</td>
 			<td align="left" valign="top">Enable/Disable multiple column ordering.</td>
 		</tr>
+		<tr>
+			<td align="left" valign="top">paging</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">enable/disable paging</td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">pageLength</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">10</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Number</td>
+			<td align="left" valign="top">change the initial page length.</td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">pagingType</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">"simple_numbers"</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Pagination buttons display options.Expects a string whin can be 'numbers': page buttons number only, 'simple': previous and next buttons only, 'simple_numbers' : previous, next plus page numbers, 'full' : first previous next and last buttons, 'full_numbers' : full + numbers.</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">processing</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">enable/disable processing message</td>
+		</tr>
                 <tr>
 			<td align="left" valign="top">renderer</td>
 			<td align="left" valign="top">false</td>
@@ -273,12 +298,31 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">Display component renderer type.See DataTables reference for more infos.</td>
 		</tr>
                 <tr>
+			<td align="left" valign="top">responsive</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Responsive plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
+		</tr>
+                <tr>
 			<td align="left" valign="top">rowId</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top"></td>
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Data property name that must be used to set tr elements DOM IDs.</td>
+			<td align="left" valign="top">Data property name that must be used to set tr elements DOM IDs.
+                        </td>
+                </tr> 
+                <tr>
+			<td align="left" valign="top">rowReorder</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">RowReorder plugin configuration. True to enable with defaults, JS object to enable with custom options.
+                        </td>
 		</tr>
                 <tr>
 			<td align="left" valign="top">scrollCollapse</td>
@@ -287,6 +331,30 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">Boolean</td>
 			<td align="left" valign="top">Allow the table to reduce in height when a limited number of row is shown.</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">scrollX</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">controls horizontal scrolling, can be true (auto), or any CSS unit, or any Number</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">scrollY</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">controls vertical scrolling, can be true (auto), or any CSS unit, or any Number</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">searching</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">enable/disable searching</td>
 		</tr>
                 <tr>
 			<td align="left" valign="top">search</td>
@@ -314,6 +382,22 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">Set a throttle frequency for searching.expect an integer.
                         </td>
 		</tr>
+		<tr>
+			<td align="left" valign="top">serverSide</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">Enable/disable server side processing of searching, paginating,ordering,...</td>
+		</tr>
+		<tr>
+			<td align="left" valign="top">stateSave</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">Boolean</td>
+			<td align="left" valign="top">Enable/disable state saving feature.</td>
+		</tr>
                 <tr>
 			<td align="left" valign="top">stateDuration</td>
 			<td align="left" valign="top">false</td>
@@ -330,78 +414,6 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
 			<td align="left" valign="top">Sets the zebra stripe class names for the rows in the table.Expect an array of class names.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">responsive</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Responsive plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">autoFill</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">AutoFill plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">buttons</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Buttons plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">colReorder</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">ColReorder plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">fixedColumns</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Fixed plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">fixedHeader</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">FixedHeader plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">keys</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">KeyTable plugin configuration. True to enable with defaults, JS object to enable with custom options.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">rowReorder</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">RowReorder plugin configuration. True to enable with defaults, JS object to enable with custom options.
                         </td>
 		</tr>
                 <tr>
@@ -422,15 +434,19 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">Select plugin configuration. True to enable with defaults, JS object to enable with custom options.
                         </td>
 		</tr>
-                <tr>
-			<td align="left" valign="top">createdRow</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Callback for whenever as TR element is created for the table's body.
-                        </td>
-		</tr>
+</table>
+
+### JavaScript Calbacks
+
+<table width="100%">
+	<tr>
+		<th align="left" valign="top"><h4>Name</h4></th>
+		<th align="left" valign="top"><h4>Required</h4></th>
+		<th align="left" valign="top"><h4>Default</h4></th>
+		<th align="left" valign="top"><h4>Evaluated</h4></th>
+		<th align="left" valign="top"><h4>Type</h4></th>
+		<th align="left" valign="top"><h4>Description</h4></th>
+	</tr>
                 <tr>
 			<td align="left" valign="top">drawCallback</td>
 			<td align="left" valign="top">false</td>
@@ -548,15 +564,19 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">State save - Data manipulation Callback.
                         </td>
 		</tr>
-                <tr>
-			<td align="left" valign="top">clearTableTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics that trigger a table clear.
-                        </td>
-		</tr>
+</table>
+
+### Topics
+
+<table width="100%">
+	<tr>
+		<th align="left" valign="top"><h4>Name</h4></th>
+		<th align="left" valign="top"><h4>Required</h4></th>
+		<th align="left" valign="top"><h4>Default</h4></th>
+		<th align="left" valign="top"><h4>Evaluated</h4></th>
+		<th align="left" valign="top"><h4>Type</h4></th>
+		<th align="left" valign="top"><h4>Description</h4></th>
+	</tr>
                 <tr>
 			<td align="left" valign="top">ajaxReloadTopics</td>
 			<td align="left" valign="top">false</td>
@@ -567,12 +587,12 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
                         </td>
 		</tr>
                 <tr>
-			<td align="left" valign="top">redrawTopics</td>
+			<td align="left" valign="top">clearTableTopics</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top"></td>
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics that trigger a table redraw.
+			<td align="left" valign="top">Comma separated list of topics that trigger a table clear.
                         </td>
 		</tr>
                 <tr>
@@ -603,6 +623,15 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
                         </td>
 		</tr>
                 <tr>
+			<td align="left" valign="top">redrawTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics that trigger a table redraw.
+                        </td>
+		</tr>
+                <tr>
 			<td align="left" valign="top">searchTopic</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top"></td>
@@ -627,141 +656,6 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
 			<td align="left" valign="top">Comma separated list of topics that trigger a state save.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onColumnSizingTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when column are resized.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onColumnVisibilityTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when column visibility change.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onDestroyTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired the datatable is destroyed.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onDrawTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when a draw has finished.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onProcessingErrorTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when an error occured while processing data.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onInitCompleteTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired datatable initialization is complete.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onPageLengthChangeTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when the page length has changed.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onOrderTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when data contained in the table is ordered.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onPageChangeTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when paging is updated.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onInitStartTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when initialisation started, immediately before data load.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onProcessingTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when data is processed.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onSearchTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when the table is filtered.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onStateLoadedTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when state has been loaded and applied.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onStateLoadingTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when state is beeing loaded from storage.
-                        </td>
-		</tr>
-                <tr>
-			<td align="left" valign="top">onStateSavingTopics</td>
-			<td align="left" valign="top">false</td>
-			<td align="left" valign="top"></td>
-			<td align="left" valign="top">true</td>
-			<td align="left" valign="top">String</td>
-			<td align="left" valign="top">Comma separated list of topics fired when column state is beeing stored.
                         </td>
 		</tr>
                 <tr>
@@ -801,6 +695,60 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
                         </td>
 		</tr>
                 <tr>
+			<td align="left" valign="top">onColumnSizingTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when column are resized.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onColumnVisibilityTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when column visibility change.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onDestroyTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired the datatable is destroyed.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onDrawTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when a draw has finished.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onInitCompleteTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired datatable initialization is complete.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onInitStartTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when initialisation started, immediately before data load.
+                        </td>
+		</tr>
+                <tr>
 			<td align="left" valign="top">onKeyBlurTopics</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top"></td>
@@ -825,6 +773,87 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 			<td align="left" valign="top">true</td>
 			<td align="left" valign="top">String</td>
 			<td align="left" valign="top">Comma separated list of topics fired when a key event has been detected and is not handled by KeyTable.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onOrderTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when data contained in the table is ordered.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onPageChangeTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when paging is updated.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onPageLengthChangeTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when the page length has changed.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onProcessingTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when data is processed.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onProcessingErrorTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when an error occured while processing data.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onSearchTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when the table is filtered.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onStateLoadedTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when state has been loaded and applied.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onStateLoadingTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when state is beeing loaded from storage.
+                        </td>
+		</tr>
+                <tr>
+			<td align="left" valign="top">onStateSavingTopics</td>
+			<td align="left" valign="top">false</td>
+			<td align="left" valign="top"></td>
+			<td align="left" valign="top">true</td>
+			<td align="left" valign="top">String</td>
+			<td align="left" valign="top">Comma separated list of topics fired when column state is beeing stored.
                         </td>
 		</tr>
                 <tr>
