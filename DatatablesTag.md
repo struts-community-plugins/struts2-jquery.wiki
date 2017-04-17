@@ -31,7 +31,7 @@ Besides this documentation, you'll find some usefull examples in the [Struts 2 J
 ## Attributes
 ### Configuration attributes
 
-<table width="100%">
+<table width="80%">
 	        <tr>
 		   <th align="left" valign="top"><h4>Name</h4></th>
 		   <th align="left" valign="top"><h4>Required</h4></th>
