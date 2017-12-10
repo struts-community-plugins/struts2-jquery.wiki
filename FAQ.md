@@ -486,10 +486,10 @@ To be able to deploy a current snapshot or release build to the SVN based Maven 
 
 ##### Configure Code Signing Key
 The release process requires to sign the artifacts with a valid GnuPG key. The following steps assume that you have not setup a local GnuPG infrastructure yet.
-  # Get GnuPG. On Linux, your package management tool will offer it as _gpg_ or _gnupg_. See <http://gnupg.org/download/index.en.html> for downloadable binaries for MacOS and Windows.
-  # If you already have a GnuPG key, you can <http://www.dewinter.com/gnupg_howto/english/GPGMiniHowto-3.html#ss3.3 import it> now and skip the next steps. This is also needed if you want to enable more machines for deployment.
-  # If you don't have a key yet, generate a public/private key pair: _gpg --gen-key_. Be sure to chose a safe password and to backup the key pair afterwards (see _--export_ and _--export-secret-keys_ <http://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html#Operational-GPG-Commands here>)
-  # If you haven't already, upload your public key to <http://pgp.mit.edu>. The ASCII version needed for uploading can be generated with the co====d line _gpg --export --armor <ID>_
+  1. Get GnuPG. On Linux, your package management tool will offer it as _gpg_ or _gnupg_. See [http://gnupg.org/download/index.en.html] for downloadable binaries for MacOS and Windows.
+  2. If you already have a GnuPG key, you can [http://www.dewinter.com/gnupg_howto/english/GPGMiniHowto-3.html#ss3.3 import it] now and skip the next steps. This is also needed if you want to enable more machines for deployment.
+  3. If you don't have a key yet, generate a public/private key pair: _gpg --gen-key_. Be sure to chose a safe password and to backup the key pair afterwards (see _--export_ and _--export-secret-keys_ [http://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html#Operational-GPG-Commands here])
+ 4. If you haven't already, upload your public key to <http://pgp.mit.edu>. The ASCII version needed for uploading can be generated with the co====d line _gpg --export --armor <ID>_
 
 #### Deployment Process
 The deployment is triggered with the following command:
