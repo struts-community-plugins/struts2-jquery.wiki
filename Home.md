@@ -1,4 +1,4 @@
-# Struts2 jQuery Plugin )
+# Struts2 jQuery Plugin
 
 A Plugin for the popular java web framework struts2 to provide ajax functionality and UI Widgets based on the jQuery javascript framework.
 
