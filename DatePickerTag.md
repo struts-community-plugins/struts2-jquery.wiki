@@ -22,6 +22,7 @@ A tag that creates an datepicker widget. For setup of custom locals use the [[he
 	  <sj:datepicker value="yesterday" id="date4" name="date4" displayFormat="mm/dd/yy" label="Yesterday" />
 	  <sj:datepicker value="tomorrow" id="date5" name="date5" displayFormat="DD, d MM yy" label="Tomorrow" />
 	  <sj:datepicker value="2004-08-14" id="date6" name="date6" displayFormat="d M, yy" label="String Value" />
+          <sj:datepicker  timepicker="true" id="date7" name="date7" timepickerStepMinute="15" timepickerOnly="true" timepickerFormat="h:mm TT" timepickerAmPm="true" label="Am Pm with 15 min step" />
 	</s:form>
   </body>
 </html>
