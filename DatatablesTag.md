@@ -23,7 +23,7 @@ Besides this documentation, you'll find some useful examples in the [Struts 2 jQ
 * Supports AJAX and DOM datasources.
 * Supports HTML5 attribute configuration
 * Supports internationalization
-* Supports Datatables themes. Default theme, jquery ui and bootstrap are embedded within this plugin.
+* Supports DataTables themes. Default theme, jquery ui and bootstrap are embedded within this plugin.
 * Native JS events binded to topics.
 * Supports DataTables JS callbacks.
 * Officials open source plugins are embedded : select, buttons,responsive,...
