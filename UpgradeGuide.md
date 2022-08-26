@@ -1,5 +1,17 @@
 # Upgrade Guide
 
+## Struts2 jQuery 5.0.0 Upgrade Guide
+
+* discontinuation of struts2-jquery-mobile (since jQuery Mobile is discontinued)
+* head attribute loadfromgoogle was renamed to loadfromcdn (jQuery CDN is now used)
+* removed deprecated resizableDelay and resizableDistance
+* removed deprecated draggableDelay and draggableDistance
+* removed deprecated selectableDelay and selectableDistance
+* removed deprecated sortableDistance and sortableDelay
+* removed deprecated droppableActiveClass and droppableHoverClass in favor of the classes attibute
+* for migration:
+  ``droppableActiveClass="ui-state-active" dropableHoverClass="ui-state-hover"`` becomes ``droppableClasses="{'ui-droppable-active': 'ui-state-active', 'ui-droppable-hover': 'ui-state-hover'}"``
+
 ## Struts2 jQuery 3.7.0 Upgrade Guide
 
 In Struts 2.3.16 the interface org.apache.struts2.views.TagLibrary was removed and replaced by two interfaces org.apache.struts2.views.TagLibraryDirectiveProvider and org.apache.struts2.views.TagLibraryModelProvider.
