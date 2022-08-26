@@ -204,12 +204,12 @@ Sample usage:
 			<td align="left" valign="top">do not use the on demand load for jquery ui resources</td>
 		</tr>
 		<tr>
-			<td align="left" valign="top">loadFromGoogle</td>
+			<td align="left" valign="top">loadFromCdn</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top">false</td>
 			<td align="left" valign="top">Boolean</td>
-			<td align="left" valign="top">Load JavaScript from google content distribution network</td>
+			<td align="left" valign="top">Load JavaScript from jQuery content distribution network</td>
 		</tr>
 		<tr>
 			<td align="left" valign="top">locale</td>
