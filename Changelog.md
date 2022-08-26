@@ -1,3 +1,14 @@
+## 5.0.0
+#### Github Issue list
+[Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A5.0.0)
+#### Major version upgrades
+* Support for struts2 version `6.x.x`
+* Upgrade JQuery version to `3.6.0`
+* Upgrade JQuery UI version to `1.13.2`
+* dropped support for JQuery Mobile (which is discontinued)
+#### Upgrade guide
+* see: [upgrade guide 5.0.0](https://github.com/struts-community-plugins/struts2-jquery/wiki/UpgradeGuide#struts2-jquery-500-upgrade-guide)
+## 4.0.3
 ## 4.0.2
 #### Github Issue list
 [Issue List](https://github.com/struts-community-plugins/struts2-jquery/issues?q=is%3Aissue+milestone%3A4.0.2)
