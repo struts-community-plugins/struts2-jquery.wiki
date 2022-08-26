@@ -58,6 +58,14 @@ The same code with Struts2 jQuery Plugin:
         <th><a href="http://www.trirand.com/blog/">jqGrid</a></th>
     </tr>
     <tr>
+        <td><strong>5.0.0</strong></td>
+        <td> 3.6.0</td>
+        <td> 1.13.2</td>
+        <td> 4.3.0</td>
+        <td> 1.4pre</td>
+        <td> 4.6.0</td>
+    </tr>
+    <tr>
         <td><strong>3.7.1</strong></td>
         <td> 1.11.0</td>
         <td> 1.10.4</td>
