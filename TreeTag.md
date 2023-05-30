@@ -1,6 +1,6 @@
 ## Introduction
 
-The tree tag is based on [[jsTree|http://www.jstree.com]] jQuery plugin. 
+The tree tag is based on [[jsTree|https://www.jstree.com]] jQuery plugin. 
 
 To use this feature you need to copy the struts2-jquery-tree-plugin.jar into your WEB-INF/lib path
 or add it to your maven dependencies.
@@ -33,7 +33,7 @@ or add it to your maven dependencies.
 <sjt:tree id="treeStatic" jstreetheme="default" openAllOnLoad="true">
 	<sjt:treeItem title="Struts2">
 		<sjt:treeItem title="General">
-			<sjt:treeItem title="Struts2" href="http://struts.apache.org"/>
+			<sjt:treeItem title="Struts2" href="https://struts.apache.org"/>
 			<sjt:treeItem title="Struts2 @ Facebook" href="https://www.facebook.com/apachestruts"/>
 			<sjt:treeItem title="Struts2 @ Twitter" href="https://twitter.com/TheApacheStruts"/>
 		</sjt:treeItem>
@@ -43,7 +43,7 @@ or add it to your maven dependencies.
 			<sjt:treeItem title="Struts2 Bootstrap Plugin" href="https://github.com/struts-community-plugins/struts2-bootstrap/"/>
 		</sjt:treeItem>
 		<sjt:treeItem title="Blogs">
-			<sjt:treeItem title="Struts2 jQuery News" href="http://www.jgeppert.com"/>
+			<sjt:treeItem title="Struts2 jQuery News" href="https://www.jgeppert.com"/>
 		</sjt:treeItem>
 		<sjt:treeItem title="AJAX Links">
 			<s:url var="ajax1" value="/ajax1.action"/>
