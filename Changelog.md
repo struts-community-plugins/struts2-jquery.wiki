@@ -596,7 +596,7 @@ Google has dropped the download support on project hosting. So this and newer ve
 ## 1.8.2 
 
   * Enable Subgrid Feature for [[GridTag|Grid Tag]]
-  * New [http://www.jgeppert.com/struts2-jquery-grid-showcase/ Grid Showcase] together with [http://code.google.com/p/full-hibernate-plugin-for-struts2/ Full Hibernate Plugin for Struts2]
+  * New [https://struts.jgeppert.com/struts2-jquery-grid-showcase/ Grid Showcase] together with Full Hibernate Plugin for Struts2
   * Upgrade jQuery BBQ to 1.1
   * New Velocity Example in Showcase
   * Fix Issue 45: AJAX form submission with href parameters
