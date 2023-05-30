@@ -17,8 +17,8 @@ For custom themes for the menu take look at the [[head tag|HeadTag]].
   </head>
   <body>
 	<sj:menu id="menuWithItems" cssStyle="width:50%">
-	<sj:menuItem title="Struts2" href="http://struts.apache.org"/>
-	<sj:menuItem title="Struts2 jQuery News" menuIcon="ui-icon-extlink" href="http://www.jgeppert.com/category/java/struts2-jquery/"/>
+	<sj:menuItem title="Struts2" href="https://struts.apache.org"/>
+	<sj:menuItem title="Struts2 jQuery News" menuIcon="ui-icon-extlink" href="https://www.jgeppert.com/category/java/struts2-jquery/"/>
 	<sj:menuItem title="Struts2 Plugins">
 		<sj:menu id="subMenuPlugins" cssStyle="width:50%">
 			<sj:menuItem title="Struts2 Plugins" href="https://cwiki.apache.org/S2PLUGINS/home.html"/>
@@ -31,7 +31,7 @@ For custom themes for the menu take look at the [[head tag|HeadTag]].
 		<sj:menu id="subMenuSocialMedia" cssStyle="width:50%">
 			<sj:menuItem title="Struts2 @ Twitter" href="https://twitter.com/TheApacheStruts"/>
 			<sj:menuItem title="Struts2 @ Google+" href="https://www.google.com/+ApacheStruts"/>
-			<sj:menuItem title="Struts2 @ Facebook" href="http://www.facebook.com/struts2"/>
+			<sj:menuItem title="Struts2 @ Facebook" href="https://www.facebook.com/struts2"/>
 		</sj:menu>
 	</sj:menuItem>
 
