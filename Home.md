@@ -4,8 +4,8 @@ A Plugin for the popular java web framework struts2 to provide ajax functionalit
 
 #### [Download](https://oss.sonatype.org/content/groups/staging/com/jgeppert/struts2/jquery/)
 #### [News and Developer Blog](https://www.jgeppert.com)
-#### [Showcase](http://struts.jgeppert.com/struts2-jquery-showcase/)
-#### [Showcase Grid Plugin](http://struts.jgeppert.com/struts2-jquery-grid-showcase/)
+#### [Showcase](https://struts.jgeppert.com/struts2-jquery-showcase/)
+#### [Showcase Grid Plugin](https://struts.jgeppert.com/struts2-jquery-grid-showcase/)
 
 ## Features
 
