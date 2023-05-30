@@ -456,18 +456,18 @@ Yes, just set the *loadFromGoogle* Attribute in the [[HeadTag|Head Tag]] to *tru
 Struts2 jQuery Plugin is Open Source Software, which means anyone can use it and contribute.
 It also means community support is important to make it a really solid and long-lasting project.
 
-Any help and feedback is welcome, either on the Issues, or on the [user group](http://groups.google.com/group/struts2-jquery).
+Any help and feedback is welcome, either on the Issues, or on the [user group](https://groups.google.com/group/struts2-jquery).
 
 ### I like to overwrite a default JavaScript Handler
 
-Following link explains you how to extend or replace the existing Implementation.
+Following link explains to you how to extend or replace the existing Implementation.
 
-<http://www.jgeppert.com/2011/02/how-to-overwrite-functions-in-struts2-jquery-plugin/>
+<https://www.jgeppert.com/2011/02/how-to-overwrite-functions-in-struts2-jquery-plugin/>
 
 
 ### Does a User Group exist?
 
-For Questions around the Plugin you can use this <http://groups.google.com/group/struts2-jquery User Group>
+For Questions around the Plugin you can use this <https://groups.google.com/group/struts2-jquery User Group>
 
 ### How can a project committer trigger a Maven repository deployment?
 
@@ -493,10 +493,10 @@ To be able to deploy a current snapshot or release build to the SVN based Maven 
 ```
 
 ##### Configure Code Signing Key
-The release process requires to sign the artifacts with a valid GnuPG key. The following steps assume that you have not setup a local GnuPG infrastructure yet.
+The release process requires signing the artifacts with a valid GnuPG key. The following steps assume that you have not setup a local GnuPG infrastructure yet.
   1. Get GnuPG. On Linux, your package management tool will offer it as _gpg_ or _gnupg_. See [http://gnupg.org/download/index.en.html] for downloadable binaries for MacOS and Windows.
   2. If you already have a GnuPG key, you can [http://www.dewinter.com/gnupg_howto/english/GPGMiniHowto-3.html#ss3.3 import it] now and skip the next steps. This is also needed if you want to enable more machines for deployment.
-  3. If you don't have a key yet, generate a public/private key pair: _gpg --gen-key_. Be sure to chose a safe password and to backup the key pair afterwards (see _--export_ and _--export-secret-keys_ [http://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html#Operational-GPG-Commands here])
+  3. If you don't have a key yet, generate a public/private key pair: _gpg --gen-key_. Be sure to choose a safe password and to backup the key pair afterwards (see _--export_ and _--export-secret-keys_ [http://gnupg.org/documentation/manuals/gnupg/Operational-GPG-Commands.html#Operational-GPG-Commands here])
  4. If you haven't already, upload your public key to <http://pgp.mit.edu>. The ASCII version needed for uploading can be generated with the co====d line _gpg --export --armor <ID>_
 
 #### Deployment Process
@@ -504,7 +504,7 @@ The deployment is triggered with the following command:
 
 _mvn -Drelease_
 
-This will activate the release profile, including the code signing procedure and executing the the _deploy_ goal. During the deployment process you will be asked to provide your private key password which will be needed for signing the artifacts.
+This will activate the release profile, including the code signing procedure and executing the _deploy_ goal. During the deployment process you will be asked to provide your private key password which will be needed for signing the artifacts.
 
 If you have more than one key in your private GnuPG key ring, you will also have to provide the id which you want to use for signing:
 
