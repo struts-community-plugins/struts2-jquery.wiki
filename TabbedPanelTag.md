@@ -2,7 +2,7 @@
 
 The TabbedPanel widget is primarily an AJAX component, where each tab can either be local content or remote content.
 
-![Struts2 jQuery Tabs](http://www.jgeppert.com/struts2-jquery/struts2-jquery-tabs-closable.png)
+![Struts2 jQuery Tabs](https://www.jgeppert.com/struts2-jquery/struts2-jquery-tabs-closable.png)
 
 For each tab you must specify an [[Tab Tag|TabTag]].
 
