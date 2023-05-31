@@ -59,6 +59,14 @@ The same code with Struts2 jQuery Plugin:
     </tr>
     <tr>
         <td><strong>5.0.0</strong></td>
+        <td> 3.7.0</td>
+        <td> 1.13.2</td>
+        <td> 4.3.0</td>
+        <td> 1.4pre</td>
+        <td> 4.6.0</td>
+    </tr>
+    <tr>
+        <td><strong>5.0.0</strong></td>
         <td> 3.6.0</td>
         <td> 1.13.2</td>
         <td> 4.3.0</td>
