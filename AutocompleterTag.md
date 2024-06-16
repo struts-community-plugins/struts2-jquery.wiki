@@ -1068,7 +1068,7 @@ public class Autocompleter extends ActionSupport
 	<tr>
 		<td align="left" valign="top">requestType</td>
 		<td align="left" valign="top">false</td>
-		<td align="left" valign="top">POST</td>
+		<td align="left" valign="top">GET</td>
 		<td align="left" valign="top">false</td>
 		<td align="left" valign="top">String</td>
 		<td align="left" valign="top">Type of the AJAX Request. POST, GET, PUT</td>
